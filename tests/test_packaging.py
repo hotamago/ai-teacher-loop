@@ -165,3 +165,25 @@ def test_dong_goi_tu_nguon_crlf_ra_file_giong_het(tmp_path):
                 "cong-cu/teacher_loop_bundle.py", "llms-full.txt"):
         moi, cu = os.path.join(repo, rel), os.path.join(REPO, rel)
         assert _sha(moi) == _sha(cu), f"{rel}: {_khac_nhau(moi, cu)}"
+
+
+def test_on_dinh_zip_bo_thuoc_tinh_phu_thuoc_he_dieu_hanh(tmp_path):
+    """Hai zip chỉ khác thuộc tính của hệ điều hành (như Windows và Linux) phải ra byte giống hệt."""
+    import zipfile
+
+    from teacher_loop.store.templates import on_dinh_zip
+
+    duong_dan = []
+    for i, (he, quyen) in enumerate(((0, 0x20), (3, 0o100600 << 16))):
+        path = str(tmp_path / f"{i}.xlsx")
+        with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+            info = zipfile.ZipInfo("xl/worksheets/sheet1.xml", date_time=(2026, 12, 8, 12, i, 0))
+            info.create_system = he
+            info.external_attr = quyen
+            z.writestr(info, b"<worksheet/>")
+        on_dinh_zip(path, nen=False)
+        duong_dan.append(path)
+    assert _sha(duong_dan[0]) == _sha(duong_dan[1])
+    with zipfile.ZipFile(duong_dan[0]) as z:
+        (info,) = z.infolist()
+    assert (info.create_system, info.external_attr, info.compress_type) == (3, 0o100644 << 16, zipfile.ZIP_STORED)

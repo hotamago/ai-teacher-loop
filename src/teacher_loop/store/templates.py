@@ -66,8 +66,9 @@ def on_dinh_zip(path: str, nen: bool = True) -> None:
     nen=False lưu không nén: byte nén deflate phụ thuộc bản zlib của từng bản Python, nên file
     cần giống hệt trên mọi hệ điều hành (mẫu trong mau/) phải lưu không nén.
 
-    create_system cố định bằng 3 (Unix): mặc định của zipfile là 0 trên Windows và 3 trên
-    Unix, làm file sinh ra khác nhau giữa các hệ điều hành.
+    Thuộc tính zip cũng cố định: create_system = 3 (mặc định của zipfile là 0 trên Windows, 3
+    trên Unix) và external_attr = tệp thường rw-r--r--. openpyxl ghi các sheet từ file tạm nên
+    external_attr gốc mang quyền file tạm của hệ điều hành, khác nhau giữa Windows và Linux.
     """
     tam = path + ".tam"
     with zipfile.ZipFile(path) as zin, zipfile.ZipFile(tam, "w", zipfile.ZIP_DEFLATED) as zout:
@@ -78,7 +79,7 @@ def on_dinh_zip(path: str, nen: bool = True) -> None:
             info = zipfile.ZipInfo(item.filename, date_time=(1980, 1, 1, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED if nen else zipfile.ZIP_STORED
             info.create_system = 3
-            info.external_attr = item.external_attr
+            info.external_attr = 0o100644 << 16
             zout.writestr(info, data)
     os.replace(tam, path)
 
