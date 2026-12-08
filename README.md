@@ -1,5 +1,7 @@
 # AI – Teacher Loop
 
+Tác giả: Lê Thị Mính, giáo viên Toán.
+
 Repo này biến AI của bạn (ChatGPT, Gemini, Claude, Codex…) thành trợ lý dạy học dựa trên dữ liệu: phân tích bài kiểm tra theo từng câu, tìm em nào yếu phần nào, chia nhóm, gợi ý ôn tập, và nhớ tiến bộ của từng em qua các bài. Bạn không cần cài gì, không cần biết lập trình.
 
 Điểm chính không phải là dùng AI để tạo nội dung, mà là một quy trình 7 bước lặp lại: thu thập dữ liệu, chuẩn hóa và ẩn danh, AI phân tích, giáo viên kiểm chứng, can thiệp, đánh giá lại, cải tiến. AI đề xuất; giáo viên kiểm và quyết định.
@@ -9,7 +11,7 @@ Repo này biến AI của bạn (ChatGPT, Gemini, Claude, Codex…) thành trợ
 Dán đoạn này vào ChatGPT, Gemini hoặc Claude, rồi gửi file kết quả (kể cả còn họ tên):
 
 ```
-Hãy đọc https://github.com/hotamago/ai-teacher-loop (bắt đầu từ llms-full.txt)
+Hãy đọc https://github.com/lethiminh-toan/ai-teacher-loop (bắt đầu từ llms-full.txt)
 và làm trợ lý dạy học cho tôi theo quy trình AI – Teacher Loop.
 Tôi dạy môn ..., các lớp ...
 ```
@@ -64,6 +66,6 @@ Chi tiết và danh sách thông tin cấm: [quy-tac/an-toan.md](quy-tac/an-toan
 
 Mở issue hoặc pull request trên GitHub. Trước khi sửa, đọc [docs/DAC-TA.md](docs/DAC-TA.md): tên file, tên sheet, tên cột và công thức là hợp đồng chung. Không đưa dữ liệu thật hay tên người thật vào repo; dữ liệu mẫu nằm ở `tests/fixtures/`.
 
-## Giấy phép
+## Tác giả và giấy phép
 
-MIT, xem [LICENSE](LICENSE).
+Tác giả: Lê Thị Mính. Giấy phép MIT, xem [LICENSE](LICENSE).

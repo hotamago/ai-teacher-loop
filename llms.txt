@@ -81,7 +81,7 @@ Mỗi skill một thư mục trong `.agents/skills/`, agent tự nạp theo mô 
 - [Mẫu Excel](mau/): Sổ theo dõi, Bảng câu hỏi, Bảng mã hóa.
 - [Cài skill và MCP cho từng agent](docs/CAI-DAT.md): Codex, Claude Code, Claude Desktop, Gemini CLI, Copilot, Cursor, ChatGPT, Gemini.
 
-Lệnh `teacher-loop` cho agent có shell: `uvx --from git+https://github.com/hotamago/ai-teacher-loop teacher-loop --help`. Server MCP: `teacher-loop-mcp`.
+Lệnh `teacher-loop` cho agent có shell: `uvx --from git+https://github.com/lethiminh-toan/ai-teacher-loop teacher-loop --help`. Server MCP: `teacher-loop-mcp`.
 
 ## Optional
 

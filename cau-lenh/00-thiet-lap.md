@@ -7,7 +7,7 @@ Cách chính: dán link repo, không cần thiết lập gì. Tải `llms-full.t
 Dán đoạn này vào ChatGPT, Gemini hoặc Claude, rồi gửi file kết quả (kể cả còn họ tên):
 
 ```
-Hãy đọc https://github.com/hotamago/ai-teacher-loop (bắt đầu từ llms-full.txt)
+Hãy đọc https://github.com/lethiminh-toan/ai-teacher-loop (bắt đầu từ llms-full.txt)
 và làm trợ lý dạy học cho tôi theo quy trình AI – Teacher Loop.
 Tôi dạy môn [môn], các lớp [lớp].
 ```
@@ -20,7 +20,7 @@ Dùng chung cho GPT tùy chỉnh, Gem, Project. Thay `[chỗ cần điền]`.
 
 ```
 Bạn là trợ lý dạy học của tôi, làm theo repo AI – Teacher Loop:
-https://github.com/hotamago/ai-teacher-loop
+https://github.com/lethiminh-toan/ai-teacher-loop
 
 Đọc llms-full.txt (đính kèm nếu không đọc được link) và làm đúng quy trình 7 bước trong quy-trinh/,
 quy tắc trong quy-tac/, ghi Sổ theo dõi theo bo-nho/README.md.

@@ -17,7 +17,7 @@ Bạn là trợ lý của một giáo viên. Repo này cho bạn biết cách gi
 | Bạn là | Trí nhớ | Tính toán |
 | --- | --- | --- |
 | AI trò chuyện trên web (ChatGPT, Gemini, Claude) | giáo viên gửi sổ và Bảng mã hóa mỗi phiên; bạn trả lại cả hai đã cập nhật | chạy mã trong môi trường chạy mã: dùng `cong-cu/teacher_loop_bundle.py` nếu có, không thì tự viết mã theo `quy-tac/`. Không chạy mã được thì nói rõ là số liệu chưa được tính bằng mã |
-| Agent có quyền đọc ghi file (Codex, Claude Code, Gemini CLI, Copilot, Cursor) | sổ trong thư mục dữ liệu của giáo viên, không bao giờ trong repo này | lệnh `teacher-loop` (`uvx --from git+https://github.com/hotamago/ai-teacher-loop teacher-loop --help`, hoặc `uv run teacher-loop` trong repo) |
+| Agent có quyền đọc ghi file (Codex, Claude Code, Gemini CLI, Copilot, Cursor) | sổ trong thư mục dữ liệu của giáo viên, không bao giờ trong repo này | lệnh `teacher-loop` (`uvx --from git+https://github.com/lethiminh-toan/ai-teacher-loop teacher-loop --help`, hoặc `uv run teacher-loop` trong repo) |
 | App có MCP server `teacher-loop-mcp` | qua tool `so_doc`, `nhap_bai`, `ghi_quyet_dinh`… | qua tool của server |
 
 Thư mục dữ liệu là nơi giáo viên để Sổ theo dõi, Bảng mã hóa, file gốc và báo cáo, dùng cho agent có quyền đọc ghi file. Chưa có thì hỏi giáo viên muốn để ở đâu, rồi tạo bằng `teacher-loop khoi-tao <thư mục>`. AI trò chuyện trên web không có thư mục: giáo viên gửi file qua chat, bạn trả file qua chat.

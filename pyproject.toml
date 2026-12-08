@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "AI – Teacher Loop: quy trình, quy tắc, skill, trí nhớ và công cụ để agent AI giúp giáo viên dạy học dựa trên dữ liệu"
 readme = "README.md"
 license = "MIT"
+authors = [{ name = "Lê Thị Mính" }]
 requires-python = ">=3.11"
 dependencies = [
     "openpyxl>=3.1",

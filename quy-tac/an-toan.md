@@ -59,7 +59,7 @@ Làm bằng mã, trước khi phân tích:
 
 Giáo viên muốn an toàn hơn thì ẩn danh trước khi gửi, bằng công cụ trên máy mình hoặc làm tay trong Excel. Đây không phải điều kiện: AI vẫn tự ẩn danh được file còn tên.
 
-- **Công cụ:** `uvx --from git+https://github.com/hotamago/ai-teacher-loop teacher-loop an-danh <file>`, hoặc `python teacher_loop_bundle.py an-danh <file>`. Công cụ làm cả hai sheet, cập nhật Bảng mã hóa, giữ mã ổn định qua các bài.
+- **Công cụ:** `uvx --from git+https://github.com/lethiminh-toan/ai-teacher-loop teacher-loop an-danh <file>`, hoặc `python teacher_loop_bundle.py an-danh <file>`. Công cụ làm cả hai sheet, cập nhật Bảng mã hóa, giữ mã ổn định qua các bài.
 - **Làm tay bằng Excel:** từng bước ở skill `an-toan-du-lieu`, mục "Phụ lục: làm tay bằng Excel".
 
 ## Gắn tên lại để in

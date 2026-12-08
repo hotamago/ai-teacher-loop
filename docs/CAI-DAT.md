@@ -29,7 +29,7 @@ Cấu hình dưới đây kiểm theo tài liệu chính thức của từng age
 ## Cài skill một lần cho mọi agent có trên máy
 
 ```bash
-uvx --from git+https://github.com/hotamago/ai-teacher-loop teacher-loop cai-skill
+uvx --from git+https://github.com/lethiminh-toan/ai-teacher-loop teacher-loop cai-skill
 ```
 
 Lệnh này chép các skill vào thư mục skill cấp người dùng của các agent có trên máy: `~/.agents/skills`, `~/.claude/skills`, `~/.codex/skills`, `~/.gemini/skills`, `~/.copilot/skills`, và in ra đã chép vào đâu. Thêm `--dich <thư mục>` để chọn nơi chép, ví dụ `~/.copilot/skills` cho Copilot.
@@ -41,7 +41,7 @@ Không dùng được lệnh thì chép tay: mỗi skill là một thư mục tr
 Mọi agent bên dưới chạy server bằng cùng một lệnh:
 
 ```bash
-uvx --from git+https://github.com/hotamago/ai-teacher-loop teacher-loop-mcp
+uvx --from git+https://github.com/lethiminh-toan/ai-teacher-loop teacher-loop-mcp
 ```
 
 Server chạy bằng stdio: agent tự khởi động, không cần mở cửa sổ riêng. Lần đầu chạy, `uvx` tải mã nguồn từ GitHub nên cần mạng.
@@ -53,7 +53,7 @@ Server chạy bằng stdio: agent tự khởi động, không cần mở cửa s
 **MCP.** Thêm bằng lệnh:
 
 ```bash
-codex mcp add teacher-loop-mcp -- uvx --from git+https://github.com/hotamago/ai-teacher-loop teacher-loop-mcp
+codex mcp add teacher-loop-mcp -- uvx --from git+https://github.com/lethiminh-toan/ai-teacher-loop teacher-loop-mcp
 ```
 
 Hoặc sửa `~/.codex/config.toml`:
@@ -61,7 +61,7 @@ Hoặc sửa `~/.codex/config.toml`:
 ```toml
 [mcp_servers.teacher-loop-mcp]
 command = "uvx"
-args = ["--from", "git+https://github.com/hotamago/ai-teacher-loop", "teacher-loop-mcp"]
+args = ["--from", "git+https://github.com/lethiminh-toan/ai-teacher-loop", "teacher-loop-mcp"]
 ```
 
 **Kiểm.** Chạy `codex mcp list` thấy `teacher-loop-mcp`; trong phiên Codex gõ `/mcp` thấy server và các tool `so_doc`, `nhap_bai`…
@@ -75,7 +75,7 @@ args = ["--from", "git+https://github.com/hotamago/ai-teacher-loop", "teacher-lo
 **MCP.** Thêm bằng lệnh:
 
 ```bash
-claude mcp add teacher-loop-mcp -- uvx --from git+https://github.com/hotamago/ai-teacher-loop teacher-loop-mcp
+claude mcp add teacher-loop-mcp -- uvx --from git+https://github.com/lethiminh-toan/ai-teacher-loop teacher-loop-mcp
 ```
 
 **Kiểm.** Chạy `claude mcp list` thấy `✔ Connected`; trong phiên gõ `/mcp` thấy server và tool.
@@ -91,7 +91,7 @@ claude mcp add teacher-loop-mcp -- uvx --from git+https://github.com/hotamago/ai
   "mcpServers": {
     "teacher-loop-mcp": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/hotamago/ai-teacher-loop", "teacher-loop-mcp"]
+      "args": ["--from", "git+https://github.com/lethiminh-toan/ai-teacher-loop", "teacher-loop-mcp"]
     }
   }
 }
@@ -109,12 +109,12 @@ Mở bằng Settings > Developer > Edit Config.
 
 ## Gemini CLI
 
-**Skill.** Gemini CLI đọc `.agents/skills/` của workspace và `~/.gemini/skills` cấp người dùng. Chạy `teacher-loop cai-skill` là đủ. Cũng có thể cài từ repo bằng `gemini skills install https://github.com/hotamago/ai-teacher-loop.git --path .agents/skills/<tên>`.
+**Skill.** Gemini CLI đọc `.agents/skills/` của workspace và `~/.gemini/skills` cấp người dùng. Chạy `teacher-loop cai-skill` là đủ. Cũng có thể cài từ repo bằng `gemini skills install https://github.com/lethiminh-toan/ai-teacher-loop.git --path .agents/skills/<tên>`.
 
 **MCP.** Thêm bằng lệnh:
 
 ```bash
-gemini mcp add teacher-loop-mcp uvx --from git+https://github.com/hotamago/ai-teacher-loop teacher-loop-mcp
+gemini mcp add teacher-loop-mcp uvx --from git+https://github.com/lethiminh-toan/ai-teacher-loop teacher-loop-mcp
 ```
 
 Hoặc sửa `~/.gemini/settings.json`:
@@ -124,7 +124,7 @@ Hoặc sửa `~/.gemini/settings.json`:
   "mcpServers": {
     "teacher-loop-mcp": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/hotamago/ai-teacher-loop", "teacher-loop-mcp"]
+      "args": ["--from", "git+https://github.com/lethiminh-toan/ai-teacher-loop", "teacher-loop-mcp"]
     }
   }
 }
@@ -146,7 +146,7 @@ Hoặc sửa `~/.gemini/settings.json`:
     "teacher-loop-mcp": {
       "type": "stdio",
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/hotamago/ai-teacher-loop", "teacher-loop-mcp"],
+      "args": ["--from", "git+https://github.com/lethiminh-toan/ai-teacher-loop", "teacher-loop-mcp"],
       "tools": ["*"]
     }
   }
@@ -164,7 +164,7 @@ Hoặc thêm bằng giao diện: Chat: Open Customizations > MCP Servers > Add S
 **MCP.** Thêm bằng lệnh:
 
 ```bash
-copilot mcp add teacher-loop-mcp -- uvx --from git+https://github.com/hotamago/ai-teacher-loop teacher-loop-mcp
+copilot mcp add teacher-loop-mcp -- uvx --from git+https://github.com/lethiminh-toan/ai-teacher-loop teacher-loop-mcp
 ```
 
 Hoặc sửa `~/.copilot/mcp-config.json`:
@@ -175,7 +175,7 @@ Hoặc sửa `~/.copilot/mcp-config.json`:
     "teacher-loop-mcp": {
       "type": "local",
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/hotamago/ai-teacher-loop", "teacher-loop-mcp"],
+      "args": ["--from", "git+https://github.com/lethiminh-toan/ai-teacher-loop", "teacher-loop-mcp"],
       "tools": ["*"]
     }
   }
@@ -195,7 +195,7 @@ Hoặc sửa `~/.copilot/mcp-config.json`:
   "mcpServers": {
     "teacher-loop-mcp": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/hotamago/ai-teacher-loop", "teacher-loop-mcp"]
+      "args": ["--from", "git+https://github.com/lethiminh-toan/ai-teacher-loop", "teacher-loop-mcp"]
     }
   }
 }
@@ -218,9 +218,9 @@ Không gắn được MCP trên web. Cách chính là dán link repo; tệp tả
 
 Link tải trực tiếp:
 
-- [llms-full.txt](https://raw.githubusercontent.com/hotamago/ai-teacher-loop/main/llms-full.txt)
-- [teacher_loop_bundle.py](https://raw.githubusercontent.com/hotamago/ai-teacher-loop/main/cong-cu/teacher_loop_bundle.py)
-- [bang-cau-hoi.xlsx](https://raw.githubusercontent.com/hotamago/ai-teacher-loop/main/mau/bang-cau-hoi.xlsx)
+- [llms-full.txt](https://raw.githubusercontent.com/lethiminh-toan/ai-teacher-loop/main/llms-full.txt)
+- [teacher_loop_bundle.py](https://raw.githubusercontent.com/lethiminh-toan/ai-teacher-loop/main/cong-cu/teacher_loop_bundle.py)
+- [bang-cau-hoi.xlsx](https://raw.githubusercontent.com/lethiminh-toan/ai-teacher-loop/main/mau/bang-cau-hoi.xlsx)
 
 ## ChatGPT trên web
 
@@ -228,7 +228,7 @@ Link tải trực tiếp:
 
 ```
 Bạn là trợ lý dạy học của tôi, làm theo quy trình AI – Teacher Loop ở
-https://github.com/hotamago/ai-teacher-loop (đọc llms-full.txt).
+https://github.com/lethiminh-toan/ai-teacher-loop (đọc llms-full.txt).
 File có họ tên: em tự ẩn danh trong môi trường chạy mã, không bắt tôi chạy lệnh hay làm tay.
 Tính toán bằng mã; có teacher_loop_bundle.py thì dùng, không có thì tự viết theo quy-tac/.
 Tôi dạy môn ..., các lớp ...
