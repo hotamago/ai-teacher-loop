@@ -1,0 +1,116 @@
+"""dong-goi: file sinh ra trùng file trong repo; đầu ra ổn định qua hai lần chạy."""
+
+from __future__ import annotations
+
+import hashlib
+import os
+import shutil
+import subprocess
+import sys
+
+import openpyxl
+import pytest
+
+from conftest import REPO
+
+MAU = os.path.join(REPO, "mau")
+BUNDLE = os.path.join(REPO, "cong-cu", "teacher_loop_bundle.py")
+LLMS_FULL = os.path.join(REPO, "llms-full.txt")
+
+
+def _sha(path: str) -> str:
+    return hashlib.sha256(open(path, "rb").read()).hexdigest()
+
+
+def _chay_dong_goi(repo: str) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        [sys.executable, "-m", "teacher_loop.cli", "dong-goi", "--thu-muc-repo", repo],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        cwd=REPO,
+        timeout=180,
+    )
+
+
+def test_dong_goi_sinh_file_trung_repo(tmp_path):
+    """File sinh ra phải trùng file trong repo. Đỏ khi worker A, C còn đang viết tài liệu."""
+    repo = str(tmp_path / "repo")
+    shutil.copytree(
+        REPO,
+        repo,
+        ignore=shutil.ignore_patterns(".git", ".venv", "__pycache__", ".pytest_cache", "tests"),
+    )
+    r = _chay_dong_goi(repo)
+    assert r.returncode == 0, r.stderr
+    for rel in ("mau/so-theo-doi.xlsx", "mau/bang-cau-hoi.xlsx", "mau/bang-ma-hoa.xlsx",
+                "cong-cu/teacher_loop_bundle.py", "llms-full.txt"):
+        moi = os.path.join(repo, rel)
+        cu = os.path.join(REPO, rel)
+        assert os.path.exists(moi), rel
+        assert os.path.exists(cu), f"{rel} chưa có trong repo; chạy uv run teacher-loop dong-goi"
+        assert _sha(moi) == _sha(cu), f"{rel} khác với file trong repo; chạy uv run teacher-loop dong-goi"
+
+
+def test_dong_goi_on_dinh_hai_lan(tmp_path):
+    repo = str(tmp_path / "repo")
+    shutil.copytree(
+        REPO,
+        repo,
+        ignore=shutil.ignore_patterns(".git", ".venv", "__pycache__", ".pytest_cache", "tests"),
+    )
+    r = _chay_dong_goi(repo)
+    assert r.returncode == 0, r.stderr
+    lan1 = {rel: _sha(os.path.join(repo, rel)) for rel in ("mau/so-theo-doi.xlsx", "mau/bang-cau-hoi.xlsx",
+                                                           "mau/bang-ma-hoa.xlsx", "cong-cu/teacher_loop_bundle.py",
+                                                           "llms-full.txt")}
+    r = _chay_dong_goi(repo)
+    assert r.returncode == 0, r.stderr
+    lan2 = {rel: _sha(os.path.join(repo, rel)) for rel in lan1}
+    assert lan1 == lan2
+
+
+def test_mau_so_theo_doi_co_du_sheet_va_thong_tin():
+    path = os.path.join(MAU, "so-theo-doi.xlsx")
+    if not os.path.exists(path):
+        pytest.skip("Chưa sinh mau/so-theo-doi.xlsx")
+    wb = openpyxl.load_workbook(path)
+    from teacher_loop.schema import COT, SHEET_THONG_TIN, THONG_TIN_MAC_DINH, THU_TU_SHEET
+
+    assert wb.sheetnames == list(THU_TU_SHEET)
+    for ten in THU_TU_SHEET:
+        header = [c.value for c in wb[ten][1]]
+        assert tuple(header) == COT[ten], ten
+    thong_tin = {r[0]: r[1] for r in wb[SHEET_THONG_TIN].iter_rows(min_row=2, values_only=True)}
+    assert thong_tin["phien_ban_so"] == THONG_TIN_MAC_DINH["phien_ban_so"]
+    assert thong_tin["luat_cham"] == THONG_TIN_MAC_DINH["luat_cham"]
+    assert wb[SHEET_THONG_TIN].freeze_panes == "A2"
+
+
+def test_mau_bang_cau_hoi_va_bang_ma_hoa():
+    from teacher_loop.schema import COT_BANG_CAU_HOI, COT_MA_HOA
+
+    path = os.path.join(MAU, "bang-cau-hoi.xlsx")
+    if not os.path.exists(path):
+        pytest.skip("Chưa sinh mau/bang-cau-hoi.xlsx")
+    wb = openpyxl.load_workbook(path)
+    assert tuple(c.value for c in wb["BangCauHoi"][1]) == tuple(COT_BANG_CAU_HOI)
+    path = os.path.join(MAU, "bang-ma-hoa.xlsx")
+    wb = openpyxl.load_workbook(path)
+    assert tuple(c.value for c in wb["MaHoa"][1]) == COT_MA_HOA
+
+
+def test_llms_full_gop_du_skill_va_references():
+    if not os.path.exists(LLMS_FULL):
+        pytest.skip("Chưa sinh llms-full.txt")
+    noi_dung = open(LLMS_FULL, encoding="utf-8").read()
+    skills = os.path.join(REPO, ".agents", "skills")
+    for ten in sorted(os.listdir(skills)):
+        if os.path.isdir(os.path.join(skills, ten)):
+            assert f".agents/skills/{ten}/SKILL.md" in noi_dung, ten
+    refs = os.path.join(skills, "ra-de-kiem-tra", "references")
+    if os.path.isdir(refs):
+        for f in os.listdir(refs):
+            assert f".agents/skills/ra-de-kiem-tra/references/{f}" in noi_dung
+    assert "## AGENTS.md" in noi_dung
+    assert "## quy-trinh/README.md" in noi_dung

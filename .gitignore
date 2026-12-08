@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+
+# Dữ liệu của giáo viên không bao giờ vào repo
+so-theo-doi*.xlsx
+bang-ma-hoa*.xlsx
+goc/
+bao-cao/
+du-lieu/
+an-danh/
+ban-in/
+!mau/so-theo-doi.xlsx
+!mau/bang-ma-hoa.xlsx

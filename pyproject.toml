@@ -1,0 +1,35 @@
+[project]
+name = "ai-teacher-loop"
+version = "0.1.0"
+description = "AI – Teacher Loop: quy trình, quy tắc, skill, trí nhớ và công cụ để agent AI giúp giáo viên dạy học dựa trên dữ liệu"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "openpyxl>=3.1",
+    "python-docx>=1.1",
+    "mcp>=2",
+]
+
+[project.scripts]
+teacher-loop = "teacher_loop.cli:main"
+teacher-loop-mcp = "teacher_loop.mcp_server:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/teacher_loop"]
+
+[tool.hatch.build.targets.wheel.force-include]
+".agents/skills" = "teacher_loop/_data/skills"
+"bo-nho/AGENTS-thu-muc-du-lieu.md" = "teacher_loop/_data/AGENTS-thu-muc-du-lieu.md"
+"mau" = "teacher_loop/_data/mau"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

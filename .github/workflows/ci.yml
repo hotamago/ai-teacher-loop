@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    name: pytest (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cài uv và Python
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: ${{ matrix.python }}
+          enable-cache: true
+
+      - name: Cài phụ thuộc
+        run: uv sync --locked
+
+      - name: Chạy test
+        run: uv run pytest
+
+      - name: Sinh lại file tự động
+        run: uv run teacher-loop dong-goi
+
+      - name: Kiểm dong-goi không làm đổi file nào
+        run: git diff --exit-code

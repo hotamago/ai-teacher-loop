@@ -1,0 +1,91 @@
+# AI – Teacher Loop
+
+> Bộ quy trình, quy tắc, skill và trí nhớ để agent AI giúp giáo viên dạy học dựa trên dữ liệu: phân tích bài kiểm tra theo từng câu, tìm điểm yếu từng học sinh, chia nhóm can thiệp, theo dõi tiến bộ qua nhiều bài, so sánh lớp thực nghiệm và đối chứng. Tiếng Việt.
+
+AI trò chuyện trên web: đọc `llms-full.txt` là đủ, file đó gộp mọi phần dưới đây. Agent có quyền đọc file: đọc `AGENTS.md` trước.
+
+## Bắt đầu
+
+- [AGENTS.md](AGENTS.md): chỉ dẫn chính cho mọi agent, quy tắc vàng, bảng chọn skill.
+- [llms-full.txt](llms-full.txt): toàn bộ hướng dẫn trong một file, sinh bằng `teacher-loop dong-goi`.
+- [README.md](README.md): giới thiệu cho giáo viên, ba cách dùng, câu mở đầu để dán vào AI.
+
+## Quy trình
+
+Bảy bước lặp lại sau mỗi lần đánh giá.
+
+- [Tổng quan 7 bước](quy-trinh/README.md): sơ đồ, bảng bước – skill – sheet.
+- [1 Thu thập](quy-trinh/1-thu-thap.md): nhận file kết quả, bảng câu hỏi, thông tin lớp.
+- [2 Chuẩn hóa và ẩn danh](quy-trinh/2-chuan-hoa.md): đưa dữ liệu về mã HS, kiểm trước khi phân tích.
+- [3 Phân tích](quy-trinh/3-phan-tich.md): tính điểm nghẽn, điểm yếu từng em, phương án nhiễu.
+- [4 Kiểm chứng](quy-trinh/4-kiem-chung.md): giáo viên xác nhận hoặc sửa nhận định của AI.
+- [5 Can thiệp](quy-trinh/5-can-thiep.md): chia nhóm, chọn biện pháp, soạn học liệu.
+- [6 Đánh giá lại](quy-trinh/6-danh-gia-lai.md): đo kết quả sau can thiệp bằng bài kiểm tra mới.
+- [7 Cải tiến](quy-trinh/7-cai-tien.md): rút kinh nghiệm, cập nhật cấu hình, ghi nhật ký.
+
+## Quy tắc
+
+Quy tắc bắt buộc và công thức tính. Đây là nguồn chuẩn khi phải tự viết mã.
+
+- [An toàn dữ liệu](quy-tac/an-toan.md): ẩn danh, Bảng mã hóa, không đưa danh tính lên AI.
+- [Chấm điểm](quy-tac/cham-diem.md): luật chấm theo phần, tự kiểm điểm với điểm gốc.
+- [Phân tích](quy-tac/phan-tich.md): công thức tổng quan, theo chủ đề, điểm nghẽn, điểm yếu.
+- [Chia nhóm](quy-tac/chia-nhom.md): chia theo điểm và theo mức độ, cách nêu căn cứ.
+- [Tiến bộ](quy-tac/tien-bo.md): chênh lệch điểm, xu hướng, chuyển nhóm qua các bài.
+- [So sánh](quy-tac/so-sanh.md): thực nghiệm và đối chứng, kiểm định t Welch, Cohen's d.
+- [Thời gian](quy-tac/thoi-gian.md): đo thời gian trước và sau khi có AI, tỷ lệ tiết kiệm.
+- [Trình bày](quy-tac/trinh-bay.md): cách trình bày báo cáo, bảng, văn bản cho giáo viên.
+
+## Câu lệnh mẫu
+
+Câu lệnh để giáo viên dán vào AI trò chuyện, mỗi file một việc.
+
+- [Tổng quan câu lệnh](cau-lenh/README.md): cách dùng, cách thay chỗ cần điền.
+- [Thiết lập AI](cau-lenh/00-thiet-lap.md): bốn cách thiết lập GPT, Gem, Project, hoặc không thiết lập.
+- [Bắt đầu phiên](cau-lenh/01-bat-dau-phien.md): mở phiên mới, tìm hoặc tạo Sổ theo dõi.
+- [Ẩn danh](cau-lenh/02-an-danh.md): ẩn danh file có tên thật trước khi tải lên.
+- [Lập bảng câu hỏi](cau-lenh/03-lap-bang-cau-hoi.md): gắn chủ đề, mức độ, yêu cầu cần đạt cho đề.
+- [Phân tích bài kiểm tra](cau-lenh/04-phan-tich-bai.md): biết lớp vướng đâu, em nào yếu gì.
+- [Kiểm chứng](cau-lenh/05-kiem-chung.md): giáo viên xác nhận nhận định trước khi can thiệp.
+- [Chia nhóm và can thiệp](cau-lenh/06-chia-nhom-can-thiep.md): biện pháp cho từng nhóm.
+- [Soạn học liệu phân hóa](cau-lenh/07-soan-hoc-lieu-phan-hoa.md): phiếu học tập, bài tập cho nhóm hoặc một em.
+- [Tiến bộ](cau-lenh/08-tien-bo.md): một em hoặc cả lớp tiến bộ thế nào.
+- [Ra đề kiểm tra](cau-lenh/09-ra-de.md): ma trận, bản đặc tả, đề mới, rà lỗi đề.
+- [Nhận xét và báo cáo](cau-lenh/10-nhan-xet-bao-cao.md): nhận xét học bạ, tổng hợp điểm, báo cáo lớp.
+- [Công tác chủ nhiệm](cau-lenh/11-cong-tac-chu-nhiem.md): kế hoạch tháng, sinh hoạt lớp, biên bản.
+- [So sánh và viết kết quả sáng kiến](cau-lenh/12-so-sanh-viet-ket-qua.md): thực nghiệm, đối chứng, thời gian tiết kiệm.
+- [Nhật ký thời gian](cau-lenh/13-nhat-ky-thoi-gian.md): đo AI giúp tiết kiệm bao nhiêu thời gian.
+
+## Skill
+
+Mỗi skill một thư mục trong `.agents/skills/`, agent tự nạp theo mô tả.
+
+- [an-toan-du-lieu](.agents/skills/an-toan-du-lieu/SKILL.md): ẩn danh, gắn tên lại để in, giữ danh tính ngoài AI.
+- [thiet-ke-bai-day](.agents/skills/thiet-ke-bai-day/SKILL.md): soạn bài, phiếu học tập, câu hỏi phân hóa.
+- [lap-bang-cau-hoi](.agents/skills/lap-bang-cau-hoi/SKILL.md): gắn chủ đề, mức độ, yêu cầu cần đạt cho từng câu.
+- [phan-tich-bai-kiem-tra](.agents/skills/phan-tich-bai-kiem-tra/SKILL.md): phân tích một bài kiểm tra theo lớp và từng em.
+- [phan-nhom-can-thiep](.agents/skills/phan-nhom-can-thiep/SKILL.md): chia nhóm, biện pháp, phiếu ôn theo nhóm hoặc theo em.
+- [ho-so-tien-bo](.agents/skills/ho-so-tien-bo/SKILL.md): xem, cập nhật Sổ theo dõi, tiến bộ, chuyển nhóm.
+- [ra-de-kiem-tra](.agents/skills/ra-de-kiem-tra/SKILL.md): ma trận, bản đặc tả, đề tương đương, rà lỗi đề.
+- [cong-viec-giao-vien](.agents/skills/cong-viec-giao-vien/SKILL.md): thống kê, nhận xét, chủ nhiệm, báo cáo, kế hoạch, biên bản.
+- [danh-gia-sang-kien](.agents/skills/danh-gia-sang-kien/SKILL.md): so sánh thực nghiệm và đối chứng, viết kết quả sáng kiến.
+
+## Trí nhớ
+
+- [Giao thức Sổ theo dõi](bo-nho/README.md): tìm hoặc tạo sổ, đọc ghi sheet nào, trả sổ, sao lưu.
+- [AGENTS.md cho thư mục dữ liệu](bo-nho/AGENTS-thu-muc-du-lieu.md): file `teacher-loop khoi-tao` chép vào thư mục dữ liệu của giáo viên.
+
+## Công cụ
+
+- [Lõi tính toán một file](cong-cu/teacher_loop_bundle.py): tải lên môi trường chạy mã của AI trò chuyện.
+- [Mẫu Excel](mau/): Sổ theo dõi, Bảng câu hỏi, Bảng mã hóa.
+- [Cài skill và MCP cho từng agent](docs/CAI-DAT.md): Codex, Claude Code, Claude Desktop, Gemini CLI, Copilot, Cursor, ChatGPT, Gemini.
+
+Lệnh `teacher-loop` cho agent có shell: `uvx --from git+https://github.com/hotamago/ai-teacher-loop teacher-loop --help`. Server MCP: `teacher-loop-mcp`.
+
+## Optional
+
+- [Ví dụ chạy trọn một vòng](vi-du/README.md): khảo sát, phân tích, kiểm chứng, can thiệp, so sánh lớp, thời gian, trên dữ liệu mẫu.
+- [Đặc tả kỹ thuật](docs/DAC-TA.md): hợp đồng chung về tên file, sheet, cột, tool, công thức.
+- [Đối chiếu quy trình](docs/DOI-CHIEU.md): đối chiếu với bản đề xuất sáng kiến.
+- [Minh chứng](docs/MINH-CHUNG.md): danh mục minh chứng cho bản sáng kiến.
