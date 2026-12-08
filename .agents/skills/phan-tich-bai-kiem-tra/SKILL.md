@@ -9,7 +9,7 @@ Biến kết quả một bài kiểm tra thành nhận định giáo viên dùng
 
 ## Cần có
 
-- **Kết quả từng câu đã ẩn danh.** Có tên thật thì dừng, làm theo `an-toan-du-lieu` trước.
+- **Kết quả từng câu.** Có tên thật thì tự ẩn danh theo `an-toan-du-lieu` trước khi phân tích; không dừng, không bảo giáo viên chạy lệnh hay làm tay.
 - **Bảng câu hỏi** gắn mỗi câu với chủ đề và mức độ. Chưa có thì vẫn phân tích được theo câu, nhưng nói rõ là chưa phân tích theo chủ đề, và đề nghị làm theo `lap-bang-cau-hoi`.
 - **Sổ theo dõi.** Chưa có thì tạo mới, xem `bo-nho/README.md`.
 
@@ -27,7 +27,7 @@ Làm các bước bằng công cụ có trong môi trường của bạn:
 | --- | --- |
 | MCP | `nhap_bai`, rồi `phan_tich_bai` |
 | Lệnh | `teacher-loop nhap-bai …`, rồi `teacher-loop phan-tich-bai …` (xem `--help`) |
-| Chỉ chạy được mã | tải `cong-cu/teacher_loop_bundle.py`, chạy các hàm cùng tên; đọc phần hướng dẫn ở đầu file |
+| Chỉ chạy được mã | có `cong-cu/teacher_loop_bundle.py` thì chạy `an_danh_file`, `cham_diem`, `phan_tich_ket_qua`, `chia_nhom_de_xuat`; không có thì tự viết mã theo `quy-tac/` |
 
 ## Trả cho giáo viên
 

@@ -65,20 +65,21 @@ Sinh bằng `teacher-loop dong-goi`; không sửa tay.
 Các hàm chính:
 - doc_olm(path), doc_bang_tong_quat(path), doc_file_ket_qua(path): đọc file kết quả.
 - doc_bang_cau_hoi(path): đọc bảng câu hỏi.
-- cham_diem(ban_ghi, don_vis, luat_cham, don_vi_hop_le): chấm một học sinh.
-- phan_tich_bai(ma_bai, ket_qua_list, don_vis, cau_hinh): phân tích một bài.
-- chia_nhom(ket_qua_list, don_vis, cau_hinh): chia nhóm.
-- tinh_tien_bo(...), so_sanh_lop(...), tong_hop_thoi_gian(...): tiến bộ, so sánh, thời gian.
-- SoTheoDoi(path): đọc ghi Sổ theo dõi.
-- an_danh_file(...), gan_ten_file(...): ẩn danh và gắn tên (chạy trên máy giáo viên).
+- cham_diem(ban_ghi, don_vis, luat_cham, don_vi_hop_le): chấm một học sinh; tu_kiem(kq_list): đối chiếu điểm gốc.
+- an_danh_file(file_vao, file_ra, file_bang_ma_hoa, ban_ghi_list): ẩn danh file có họ tên, cấp mã, cập nhật Bảng mã hóa.
+- phan_tich_ket_qua(ma_bai, ket_qua_list, don_vis, cau_hinh): phân tích một bài.
+- chia_nhom_de_xuat(ket_qua_list, don_vis, cau_hinh): chia nhóm; thong_ke_chu_de_theo_hoc_sinh(...), hoc_sinh_can_chu_y(...): điểm yếu và danh sách cần chú ý.
+- tinh_tien_bo(...), so_sanh_hai_nhom(...), tong_hop_thoi_gian_theo_cong_viec(...): tiến bộ, so sánh, thời gian.
+- SoTheoDoi(path): đọc ghi Sổ theo dõi; tao_so_theo_doi(path), tao_bang_ma_hoa(path): tạo sổ và Bảng mã hóa đúng lược đồ.
+- gan_ten_file(...): gắn tên lại để in (chạy trên máy giáo viên).
 
 Ví dụ 5 dòng:
     import json
-    from teacher_loop_bundle import doc_olm, doc_bang_cau_hoi, cham_diem, phan_tich_bai, THONG_TIN_MAC_DINH
+    from teacher_loop_bundle import doc_olm, doc_bang_cau_hoi, cham_diem, phan_tich_ket_qua, THONG_TIN_MAC_DINH
     du = doc_olm("ket-qua.xlsx"); don_vis, _ = doc_bang_cau_hoi("bang-cau-hoi.xlsx")
     luat = json.loads(THONG_TIN_MAC_DINH["luat_cham"])
     kq = [cham_diem(bg, [d for d in don_vis if d.ma_de == bg.ma_de], luat, du.don_vi_hop_le.get(bg.ma_de)) for bg in du.hoc_sinh]
-    pt = phan_tich_bai("bai-1", kq, don_vis, THONG_TIN_MAC_DINH)
+    pt = phan_tich_ket_qua("bai-1", kq, don_vis, THONG_TIN_MAC_DINH)
 
 Chạy bằng lệnh: python teacher_loop_bundle.py <lệnh> ... (xem --help).
 """'''
@@ -305,6 +306,15 @@ def tao_llms_full(thu_muc_repo: str) -> str:
         "# AI – Teacher Loop: toàn bộ hướng dẫn trong một file",
         "",
         "> Sinh bằng `teacher-loop dong-goi`. Không sửa tay. Mỗi phần có tiêu đề ghi đường dẫn gốc.",
+        "",
+        "## Dành cho AI trò chuyện trên web (ChatGPT, Gemini, Claude)",
+        "",
+        "File này là đủ. Bạn không cần file nào khác, không cần mạng, không cần giáo viên chạy lệnh hay làm tay.",
+        "",
+        "- **File có họ tên:** tự ẩn danh ngay trong môi trường chạy mã theo `quy-tac/an-toan.md`: cả hai sheet OLM, cột `Họ tên` thay bằng mã `HS` + 4 chữ số, xóa `Số báo danh`, `Ngày sinh`, `Ghi chú`. Giáo viên gửi kèm Bảng mã hóa thì giữ mã cũ, em mới nhận mã tiếp theo. Không in họ tên, ngày sinh, số báo danh ra chat hay báo cáo. Trả giáo viên Bảng mã hóa để giữ.",
+        "- **Tính toán:** có `cong-cu/teacher_loop_bundle.py` thì dùng; không có thì tự viết mã theo đúng công thức trong `quy-tac/` (chấm điểm, phân tích, chia nhóm, tiến bộ, so sánh, thời gian).",
+        "- **Sổ theo dõi:** tạo hoặc cập nhật đúng 10 sheet, đúng tên sheet và tên cột ở phần `bo-nho/README.md` dưới đây; không thêm sheet. Chưa có sổ thì tự tạo với cấu hình mặc định, không hỏi.",
+        "- **Cuối phiên:** trả Sổ theo dõi và Bảng mã hóa, dặn ngắn: \"Cô lưu 2 file này, lần sau gửi lại kèm bài mới.\"",
         "",
     ]
 

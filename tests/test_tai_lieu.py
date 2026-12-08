@@ -96,8 +96,24 @@ def _cli() -> tuple[set[str], set[str]]:
     return lenh, co
 
 
+def _ham_bundle() -> set[str]:
+    """Tên hàm cấp module của bundle: tài liệu được nhắc tới các hàm này."""
+    path = os.path.join(REPO, "cong-cu", "teacher_loop_bundle.py")
+    if not os.path.exists(path):
+        return set()
+    import ast
+
+    tree = ast.parse(_doc(path))
+    return {
+        node.name
+        for node in tree.body
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))
+    }
+
+
 def _dinh_danh_hop_le() -> set[str]:
     hop_le = set(DINH_DANH_THEM)
+    hop_le.update(_ham_bundle())
     for ten, fn in _mcp_tools().items():
         hop_le.add(ten)
         hop_le.update(inspect.signature(fn).parameters)
@@ -129,7 +145,8 @@ def test_moi_tool_va_lenh_nhac_trong_tai_lieu_deu_co_that():
             if m.group(1) not in lenh:
                 sai.append(f"{os.path.relpath(path, REPO)}: lệnh teacher-loop {m.group(1)}")
         for m in re.finditer(r"teacher_loop_bundle\.py\s+([a-z][a-z0-9-]*)", s):
-            if m.group(1) not in lenh:
+            # Chỉ kiểm token trông như tên lệnh (có gạch ngang); từ tiếng Việt không có gạch ngang.
+            if "-" in m.group(1) and m.group(1) not in lenh:
                 sai.append(f"{os.path.relpath(path, REPO)}: bundle {m.group(1)}")
         # Khối mã có lệnh teacher-loop: kiểm mọi cờ trong khối, kể cả dòng nối bằng \.
         for khoi in re.findall(r"```[^\n]*\n(.*?)```", s, re.S):
@@ -243,3 +260,81 @@ def test_xlsx_trong_repo_khong_co_ten_nguoi_that():
                         sai.append(f"{os.path.relpath(path, REPO)}: {o!r}")
         wb.close()
     assert not sai, "File Excel chứa chuỗi giống họ tên người thật:\n" + "\n".join(sorted(set(sai)))
+
+
+def _bang_luoc_do_trong_md(path: str) -> dict[str, tuple[str, ...]]:
+    """Đọc bảng lược đồ Sổ theo dõi trong file .md: | `Sheet` | `cột`, `cột` |."""
+    ket_qua = {}
+    for dong in _doc(path).splitlines():
+        m = re.fullmatch(r"\|\s*`([A-Za-z]+)`\s*\|\s*(.+?)\s*\|", dong)
+        if not m:
+            continue
+        cot = tuple(re.findall(r"`([a-z_]+)`", m.group(2)))
+        if cot:
+            ket_qua[m.group(1)] = cot
+    return ket_qua
+
+
+def test_bo_nho_co_du_luoc_do_10_sheet_khop_schema():
+    luoc_do = _bang_luoc_do_trong_md(os.path.join(REPO, "bo-nho", "README.md"))
+    assert set(luoc_do) == set(schema.COT), "bo-nho/README.md phải có đúng 10 sheet như schema.py"
+    for ten, cot in schema.COT.items():
+        assert luoc_do[ten] == cot, f"bo-nho/README.md: cột sheet {ten} lệch schema.py"
+
+
+def test_llms_full_co_phan_cho_ai_web_va_du_luoc_do_cong_thuc():
+    path = os.path.join(REPO, "llms-full.txt")
+    if not os.path.exists(path):
+        pytest.skip("Chưa sinh llms-full.txt (chạy teacher-loop dong-goi).")
+    s = _doc(path)
+    assert "## Dành cho AI trò chuyện trên web" in s
+    assert "không cần file nào khác" in s
+    assert "tự ẩn danh" in s
+    assert "Bảng mã hóa" in s
+    luoc_do = _bang_luoc_do_trong_md(path)
+    for ten, cot in schema.COT.items():
+        assert luoc_do.get(ten) == cot, f"llms-full.txt thiếu hoặc lệch lược đồ sheet {ten}"
+    for cong_thuc in (
+        "dung_sai_4y",
+        "STDEV.S",
+        "floor(t × (N−1) / L + 0,5) + 1",
+        "ty_le = so_don_vi_dung / so_don_vi",
+        "ΔX = X_sau − X_trước",
+        "(T_truoc − T_sau) / T_truoc",
+    ):
+        assert cong_thuc in s, f"llms-full.txt thiếu công thức: {cong_thuc}"
+
+
+def test_tai_lieu_khong_bat_ai_dung_khi_file_con_ten():
+    """Luồng web: AI tự ẩn danh, không dừng, không bắt giáo viên chạy lệnh hay làm tay."""
+    cam = (
+        "từ chối phân tích",
+        "không nhận file có tên",
+        "Dừng, không phân tích",
+        "đừng phân tích file đó",
+        "không bao giờ đưa cho AI trò chuyện",
+        "hướng dẫn giáo viên làm 8 bước",
+    )
+    sai = []
+    for path in _file_tai_lieu():
+        s = _doc(path)
+        for cau in cam:
+            if cau in s:
+                sai.append(f"{os.path.relpath(path, REPO)}: {cau!r}")
+    assert not sai, "Tài liệu còn câu bắt AI dừng hoặc bắt giáo viên làm tay:\n" + "\n".join(sorted(set(sai)))
+
+
+def test_quy_tac_an_toan_co_luong_web_tu_an_danh():
+    s = _doc(os.path.join(REPO, "quy-tac", "an-toan.md"))
+    for cau in (
+        "ẩn danh ngay",
+        "không dừng",
+        "trả Bảng mã hóa",
+        "giữ mã cũ",
+        "tắt chia sẻ dữ liệu để huấn luyện",
+        "Gắn tên lại để in",
+    ):
+        assert cau in s, f"quy-tac/an-toan.md thiếu: {cau}"
+    skill = _doc(os.path.join(REPO, ".agents", "skills", "an-toan-du-lieu", "SKILL.md")).lower()
+    for cau in ("không dừng", "trả bảng mã hóa", "giữ mã cũ", "gắn tên lại để in"):
+        assert cau in skill, f"skill an-toan-du-lieu thiếu: {cau}"

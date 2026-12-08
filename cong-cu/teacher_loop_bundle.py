@@ -7,20 +7,21 @@ Sinh bằng `teacher-loop dong-goi`; không sửa tay.
 Các hàm chính:
 - doc_olm(path), doc_bang_tong_quat(path), doc_file_ket_qua(path): đọc file kết quả.
 - doc_bang_cau_hoi(path): đọc bảng câu hỏi.
-- cham_diem(ban_ghi, don_vis, luat_cham, don_vi_hop_le): chấm một học sinh.
-- phan_tich_bai(ma_bai, ket_qua_list, don_vis, cau_hinh): phân tích một bài.
-- chia_nhom(ket_qua_list, don_vis, cau_hinh): chia nhóm.
-- tinh_tien_bo(...), so_sanh_lop(...), tong_hop_thoi_gian(...): tiến bộ, so sánh, thời gian.
-- SoTheoDoi(path): đọc ghi Sổ theo dõi.
-- an_danh_file(...), gan_ten_file(...): ẩn danh và gắn tên (chạy trên máy giáo viên).
+- cham_diem(ban_ghi, don_vis, luat_cham, don_vi_hop_le): chấm một học sinh; tu_kiem(kq_list): đối chiếu điểm gốc.
+- an_danh_file(file_vao, file_ra, file_bang_ma_hoa, ban_ghi_list): ẩn danh file có họ tên, cấp mã, cập nhật Bảng mã hóa.
+- phan_tich_ket_qua(ma_bai, ket_qua_list, don_vis, cau_hinh): phân tích một bài.
+- chia_nhom_de_xuat(ket_qua_list, don_vis, cau_hinh): chia nhóm; thong_ke_chu_de_theo_hoc_sinh(...), hoc_sinh_can_chu_y(...): điểm yếu và danh sách cần chú ý.
+- tinh_tien_bo(...), so_sanh_hai_nhom(...), tong_hop_thoi_gian_theo_cong_viec(...): tiến bộ, so sánh, thời gian.
+- SoTheoDoi(path): đọc ghi Sổ theo dõi; tao_so_theo_doi(path), tao_bang_ma_hoa(path): tạo sổ và Bảng mã hóa đúng lược đồ.
+- gan_ten_file(...): gắn tên lại để in (chạy trên máy giáo viên).
 
 Ví dụ 5 dòng:
     import json
-    from teacher_loop_bundle import doc_olm, doc_bang_cau_hoi, cham_diem, phan_tich_bai, THONG_TIN_MAC_DINH
+    from teacher_loop_bundle import doc_olm, doc_bang_cau_hoi, cham_diem, phan_tich_ket_qua, THONG_TIN_MAC_DINH
     du = doc_olm("ket-qua.xlsx"); don_vis, _ = doc_bang_cau_hoi("bang-cau-hoi.xlsx")
     luat = json.loads(THONG_TIN_MAC_DINH["luat_cham"])
     kq = [cham_diem(bg, [d for d in don_vis if d.ma_de == bg.ma_de], luat, du.don_vi_hop_le.get(bg.ma_de)) for bg in du.hoc_sinh]
-    pt = phan_tich_bai("bai-1", kq, don_vis, THONG_TIN_MAC_DINH)
+    pt = phan_tich_ket_qua("bai-1", kq, don_vis, THONG_TIN_MAC_DINH)
 
 Chạy bằng lệnh: python teacher_loop_bundle.py <lệnh> ... (xem --help).
 """
@@ -584,6 +585,15 @@ def _dung_cua(ban_ghi: BanGhiHocSinh, dv: DonVi) -> int | None:
     return 1 if khop else 0
 
 
+def ma_hs_cua(ban_ghi: BanGhiHocSinh) -> str:
+    """Mã học sinh của một dòng: cột mã, không có thì cột Họ tên khi đã ẩn danh (chứa mã HS)."""
+    if ban_ghi.ma_hs:
+        return ban_ghi.ma_hs.upper()
+    if la_ma_hs(ban_ghi.ho_ten):
+        return ban_ghi.ho_ten.upper()
+    return ""
+
+
 def gom_theo_phan(don_vis: list[DonVi]) -> dict[str, list[DonVi]]:
     theo_phan: dict[str, list[DonVi]] = {}
     for dv in don_vis:
@@ -659,7 +669,7 @@ def cham_diem(
             )
     tong = lam_tron(sum(diem_phan.values()), 2)
     return KetQuaCham(
-        ma_hs=ban_ghi.ma_hs,
+        ma_hs=ma_hs_cua(ban_ghi),
         lop=ban_ghi.lop,
         ma_de=ban_ghi.ma_de,
         diem=tong,
@@ -768,7 +778,7 @@ def cham_diem_truc_tiep(
             so_sai += 1
     tong = lam_tron(sum(diem_phan.values()), 2)
     return KetQuaCham(
-        ma_hs=ban_ghi.ma_hs,
+        ma_hs=ma_hs_cua(ban_ghi),
         lop=ban_ghi.lop,
         ma_de=ban_ghi.ma_de,
         diem=tong,
@@ -2566,7 +2576,7 @@ def mo_so(thu_muc_du_lieu: str, ten_file: str = SO_THEO_DOI_FILE) -> SoTheoDoi:
     return SoTheoDoi(os.path.join(thu_muc_du_lieu, ten_file))
 
 # ===== privacy.py ============================================================
-COT_NHAY_CAM = ("so_bao_danh", "ngay_sinh")
+COT_NHAY_CAM = ("so_bao_danh", "ngay_sinh", "ghi_chu")
 
 
 def _khoa_cot_ma_hoa(v) -> str | None:
@@ -2745,7 +2755,7 @@ def _kiem_con_ten(ws, cot_ten: int, tu_dong: int) -> list[str]:
 
 
 def _thay_trong_sheet(ws, ban_do: dict, dem: dict, cot_truoc: dict | None = None) -> dict | None:
-    """Thay họ tên bằng mã, xóa số báo danh và ngày sinh trong một sheet.
+    """Thay họ tên bằng mã, xóa số báo danh, ngày sinh và ghi chú trong một sheet.
 
     Sheet không có dòng tiêu đề (như ketquathi_DS) thì dùng bố cục cột của sheet trước.
     """
@@ -2768,6 +2778,8 @@ def _thay_trong_sheet(ws, ban_do: dict, dem: dict, cot_truoc: dict | None = None
                 cot["so_bao_danh"] = j
             elif key == "ngay sinh":
                 cot["ngay_sinh"] = j
+            elif key == "ghi chu":
+                cot["ghi_chu"] = j
             elif key == "lop":
                 cot["lop"] = j
         if "ho_ten" not in cot:
@@ -2863,8 +2875,8 @@ def an_danh_file(
         "file_an_danh": file_ra,
         "bang_ma_hoa": file_bang_ma_hoa,
         "canh_bao": [
-            "Kiểm tra cột ghi chú và tiêu đề: không để họ tên ở đó.",
-            "Bản đã ẩn danh chỉ có mã; Bảng mã hóa giữ trên máy giáo viên, không đưa cho AI.",
+            "Kiểm tra tiêu đề và tên sheet: không để họ tên ở đó.",
+            "Bản đã ẩn danh chỉ có mã; Bảng mã hóa giữ trên máy giáo viên, không đưa cho AI trò chuyện trừ khi giáo viên gửi kèm để giữ mã cũ hoặc in bảng có tên.",
         ],
     }
 

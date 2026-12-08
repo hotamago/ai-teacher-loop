@@ -205,23 +205,22 @@ Hoặc sửa `~/.copilot/mcp-config.json`:
 
 ## AI trò chuyện trên web (ChatGPT, Gemini)
 
-Không gắn được MCP trên web. Dùng repo qua link và tệp tải lên.
+Không gắn được MCP trên web. Cách chính là dán link repo; tệp tải lên chỉ là dự phòng khi AI không đọc được link.
 
-**Tải lên.** Ba thứ, thiếu thứ nào thì số liệu không đúng:
+**Dán link là đủ.** AI đọc `llms-full.txt` qua link, tự ẩn danh file có họ tên trong môi trường chạy mã, tự tạo Sổ theo dõi, tự viết mã theo `quy-tac/` nếu không có bundle. Giáo viên chỉ cần gửi file kết quả.
 
-1. `llms-full.txt`: toàn bộ quy trình, quy tắc, skill trong một file.
-2. `cong-cu/teacher_loop_bundle.py`: lõi tính toán. Tải lên để AI chạy tính toán bằng mã, không nhẩm số; đây là điều kiện để số liệu đúng.
-3. Sổ theo dõi `so-theo-doi.xlsx` của giáo viên, bản mới nhất mỗi phiên.
+**Tải lên khi AI không đọc được link.** Hai thứ:
 
-**Khi bắt đầu.** Tải mẫu trong `mau/`: `so-theo-doi.xlsx` để tạo sổ, `bang-cau-hoi.xlsx` để điền bảng câu hỏi. Mẫu `bang-ma-hoa.xlsx` chỉ giữ trên máy giáo viên, không tải lên AI.
+1. `llms-full.txt`: toàn bộ quy trình, quy tắc, skill, lược đồ Sổ theo dõi và công thức trong một file.
+2. `cong-cu/teacher_loop_bundle.py`: lõi tính toán, để AI chạy mã có sẵn thay vì tự viết.
+
+**Mỗi phiên.** Gửi kèm Sổ theo dõi và Bảng mã hóa của lần trước nếu đã có; chưa có thì AI tự tạo. Cuối phiên AI trả cả hai file; lưu lại để dùng tiếp.
 
 Link tải trực tiếp:
 
 - [llms-full.txt](https://raw.githubusercontent.com/hotamago/ai-teacher-loop/main/llms-full.txt)
 - [teacher_loop_bundle.py](https://raw.githubusercontent.com/hotamago/ai-teacher-loop/main/cong-cu/teacher_loop_bundle.py)
-- [so-theo-doi.xlsx](https://raw.githubusercontent.com/hotamago/ai-teacher-loop/main/mau/so-theo-doi.xlsx)
 - [bang-cau-hoi.xlsx](https://raw.githubusercontent.com/hotamago/ai-teacher-loop/main/mau/bang-cau-hoi.xlsx)
-- [bang-ma-hoa.xlsx](https://raw.githubusercontent.com/hotamago/ai-teacher-loop/main/mau/bang-ma-hoa.xlsx): chỉ giữ trên máy giáo viên.
 
 ## ChatGPT trên web
 
@@ -230,7 +229,8 @@ Link tải trực tiếp:
 ```
 Bạn là trợ lý dạy học của tôi, làm theo quy trình AI – Teacher Loop ở
 https://github.com/hotamago/ai-teacher-loop (đọc llms-full.txt).
-Tính toán bằng teacher_loop_bundle.py, không nhẩm số.
+File có họ tên: em tự ẩn danh trong môi trường chạy mã, không bắt tôi chạy lệnh hay làm tay.
+Tính toán bằng mã; có teacher_loop_bundle.py thì dùng, không có thì tự viết theo quy-tac/.
 Tôi dạy môn ..., các lớp ...
 ```
 
@@ -248,7 +248,7 @@ Tôi dạy môn ..., các lớp ...
 
 ## Khi không cài được
 
-- **Không có quyền cài phần mềm:** dùng AI trò chuyện trên web, dán link repo, tải `llms-full.txt` và `teacher_loop_bundle.py` lên. Không cần cài gì.
+- **Không có quyền cài phần mềm:** dùng AI trò chuyện trên web, dán link repo. Không cần cài gì; AI không đọc được link thì tải `llms-full.txt` lên.
 - **`uvx` báo lỗi mạng:** kiểm kết nối; lần đầu chạy cần tải mã nguồn từ GitHub.
 - **Agent không thấy skill:** kiểm đúng thư mục skill của agent, khởi động lại agent. Với Copilot trong VS Code, kiểm `chat.useAgentSkills` đang bật.
 - **Agent không thấy MCP:** chạy thử lệnh server trong terminal để xem lỗi; kiểm đường dẫn cấu hình đúng của agent.

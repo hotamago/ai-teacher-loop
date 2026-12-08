@@ -6,9 +6,9 @@ Có kết quả một bài kiểm tra cần biết lớp vướng đâu, em nào
 
 ## Đính kèm
 
-- File kết quả đã ẩn danh.
+- File kết quả, kể cả còn họ tên: AI tự ẩn danh trong môi trường chạy mã.
 - Bảng câu hỏi nếu có.
-- `so-theo-doi.xlsx`.
+- `so-theo-doi.xlsx` và `bang-ma-hoa.xlsx` nếu đã có.
 
 ## Câu lệnh
 

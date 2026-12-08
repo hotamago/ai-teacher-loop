@@ -1,21 +1,32 @@
 ---
 name: an-toan-du-lieu
-description: Giữ danh tính học sinh ngoài AI: ẩn danh file kết quả có tên thật thành mã HS0001, gắn tên lại vào báo cáo để in. Dùng khi giáo viên đưa file có họ tên, ngày sinh, số báo danh; nói "ẩn danh", "file điểm có tên học sinh", "in bảng điểm có tên", "gắn tên lại", hoặc khi cần đưa dữ liệu học sinh vào AI trò chuyện trên web.
+description: Giữ danh tính học sinh ngoài trả lời của AI: ẩn danh file kết quả có tên thật thành mã HS0001, gắn tên lại vào báo cáo để in. Dùng khi giáo viên đưa file có họ tên, ngày sinh, số báo danh; nói "ẩn danh", "file điểm có tên học sinh", "in bảng điểm có tên", "gắn tên lại", hoặc khi cần đưa dữ liệu học sinh vào AI trò chuyện trên web.
 ---
 
 # An toàn dữ liệu
 
-Đưa dữ liệu học sinh vào AI mà không lộ danh tính. Tên thật chỉ nằm trong Bảng mã hóa trên máy giáo viên; mọi thứ AI đọc chỉ có mã `HS0001`. Đây là bước 2 (Chuẩn hóa và ẩn danh) của quy trình, và là điều kiện trước mọi việc khác. Quy tắc đầy đủ ở `quy-tac/an-toan.md`.
+Danh tính học sinh được mã hóa ngay khi nhận, trước mọi phân tích; không xuất hiện trong chat, báo cáo hay Sổ theo dõi. AI chỉ làm việc với mã `HS0001`; Bảng mã hóa chỉ giáo viên giữ. Đây là bước 2 (Chuẩn hóa và ẩn danh) của quy trình. Quy tắc đầy đủ ở `quy-tac/an-toan.md`.
 
 ## Cần có
 
-- **File kết quả gốc** có tên thật, hoặc file đã ẩn danh. File OLM có hai sheet `KếtQuảThi` và `ketquathi_DS`, cả hai đều có họ tên, số báo danh, ngày sinh.
-- **Bảng mã hóa** `bang-ma-hoa.xlsx`, sheet `MaHoa`. Chỉ nằm trên máy giáo viên, không bao giờ đưa cho AI trò chuyện.
-- **Sổ theo dõi.** Chưa có thì tạo mới, xem `bo-nho/README.md`.
+- **File kết quả** có tên thật hoặc đã ẩn danh. File OLM có hai sheet `KếtQuảThi` và `ketquathi_DS`, cả hai đều có họ tên, số báo danh, ngày sinh.
+- **Bảng mã hóa** `bang-ma-hoa.xlsx`, sheet `MaHoa`, các cột `ma_hs`, `ho_ten`, `lop`, `so_bao_danh`, `ngay_sinh`, `ghi_chu`. Giáo viên giữ; AI web nhận lại khi giáo viên gửi kèm để giữ mã ổn định.
+- **Sổ theo dõi.** Chưa có thì tự tạo, xem `bo-nho/README.md`.
 
 ## Hai tình huống
 
-### Tình huống 1: agent chạy trên máy giáo viên
+### Tình huống 1: AI trò chuyện trên web
+
+Nhận file còn họ tên. Không dừng, không bảo giáo viên chạy lệnh hay làm tay trong Excel.
+
+1. **Ẩn danh trong môi trường chạy mã.** Có bundle thì chạy `an_danh` của bundle. Không có thì tự viết mã theo quy tắc: cả hai sheet OLM; cột `Họ tên` thay bằng mã `HS` + 4 chữ số; xóa `Số báo danh`, `Ngày sinh`, `Ghi chú`; giữ cột và tiêu đề.
+2. **Giữ mã cũ.** Giáo viên gửi kèm Bảng mã hóa thì ghép theo số báo danh và lớp, không có thì theo họ tên đã chuẩn hóa cộng lớp; em mới nhận mã tiếp theo sau mã lớn nhất.
+3. **Chỉ phân tích bản đã ẩn danh.** Không in họ tên, ngày sinh, số báo danh ra chat hay báo cáo.
+4. **Trả Bảng mã hóa** cho giáo viên giữ, kèm số học sinh và số mã mới cấp.
+5. **Báo một dòng:** "File có tên học sinh; em đã đổi sang mã, tên không xuất hiện trong trả lời."
+6. **Lần đầu, nhắc một lần** nên tắt chia sẻ dữ liệu để huấn luyện: ChatGPT vào Cài đặt > Kiểm soát dữ liệu > tắt "Cải thiện mô hình cho mọi người"; Gemini tắt "Hoạt động trong ứng dụng Gemini".
+
+### Tình huống 2: agent chạy trên máy giáo viên
 
 Agent có quyền đọc ghi file, ví dụ Codex, Claude Code, Gemini CLI, hoặc app gắn MCP.
 
@@ -25,15 +36,9 @@ Agent có quyền đọc ghi file, ví dụ Codex, Claude Code, Gemini CLI, ho�
 4. Làm tiếp với bản đã ẩn danh: `nhap_bai`, `phan_tich_bai`…
 5. Khi cần bản để in: chạy `gan_ten` trên file báo cáo, ghi ra `ban-in/`. Bản này ở lại máy giáo viên, không tải lên đâu.
 
-### Tình huống 2: AI trò chuyện trên web
+## Phụ lục: làm tay bằng Excel
 
-AI web không chạy được trên máy giáo viên, nên giáo viên phải ẩn danh trước khi tải lên.
-
-1. **Từ chối phân tích file còn tên thật.** Nói rõ lý do: tên, ngày sinh, số báo danh là dữ liệu nhạy cảm, không được đưa lên AI.
-2. **Ưu tiên công cụ.** Nếu máy giáo viên cài được, hướng dẫn cài `uv` rồi chạy `uvx --from git+https://github.com/hotamago/ai-teacher-loop teacher-loop an-danh <file>`. Công cụ tự làm cả hai sheet, cập nhật Bảng mã hóa, giữ mã ổn định qua các bài.
-3. **Chỉ có Excel thì làm tay.** Nói thật với giáo viên: làm tay mất công và dễ sót, chỉ nên làm khi không cài được công cụ. Làm theo mục dưới.
-
-#### Làm tay bằng Excel
+Chỉ dùng khi giáo viên muốn ẩn danh trước khi gửi mà không cài được công cụ. Đây là cách an toàn hơn, không bắt buộc: AI web vẫn tự ẩn danh được file còn tên.
 
 Nguyên tắc:
 
@@ -63,7 +68,7 @@ Ghi chú cho người làm:
 - Có Excel 2021 hoặc Microsoft 365 thì thay VLOOKUP bằng `=XLOOKUP(ZZ4, tam!$C:$C, tam!$D:$D, "không tìm thấy")`.
 - Lớp có hai em trùng họ tên thì khóa họ tên + lớp bị trùng: kiểm bằng số báo danh và xử lý tay hai em đó.
 
-**Bước 3. Xóa nội dung còn lại.** Ở cả hai sheet, xóa nội dung (giữ cột và tiêu đề) của `Số báo danh`, `Ngày sinh`, và `Ghi chú` nếu có thông tin cá nhân. Các cột còn lại giữ nguyên.
+**Bước 3. Xóa nội dung còn lại.** Ở cả hai sheet, xóa nội dung (giữ cột và tiêu đề) của `Số báo danh`, `Ngày sinh`, và `Ghi chú`. Các cột còn lại giữ nguyên.
 
 **Bước 4. Lưu và kiểm.** Lưu thành file mới, ví dụ ket-qua-da-an-danh.xlsx. Kiểm: cột `Họ tên` chỉ còn mã `HS`; `Số báo danh`, `Ngày sinh`, `Ghi chú` trống; cùng một em cùng một mã ở cả hai sheet; dùng Find (Ctrl+F) tìm vài họ tên cũ, không còn.
 
@@ -75,20 +80,25 @@ Làm bằng công cụ có trong môi trường của bạn:
 | --- | --- |
 | MCP | `an_danh`, rồi `gan_ten` khi cần bản để in |
 | Lệnh | `teacher-loop an-danh …`, `teacher-loop gan-ten …` (xem `--help`) |
-| Chỉ chạy được mã | giáo viên chạy `python teacher_loop_bundle.py an-danh …` trên máy mình; AI web không tự ẩn danh được vì đã thấy tên |
+| Chỉ chạy được mã | AI web chạy `an_danh` của bundle trong môi trường chạy mã; không có bundle thì tự viết mã theo quy tắc ở trên |
 
 ## Trả cho giáo viên
 
 Trong khung chat tối đa khoảng 25 dòng; file để tải về, không dán dữ liệu vào chat.
 
-- Bản đã ẩn danh cả hai sheet trong `an-danh/` để tải lên, kèm số học sinh và số mã đã cấp.
-- Hướng dẫn ngắn để giáo viên tự ẩn danh lần sau.
+- Bản đã ẩn danh (AI web: file trong môi trường chạy mã; agent: `an-danh/`), kèm số học sinh và số mã đã cấp.
+- Bảng mã hóa để giáo viên giữ.
 - Khi cần in: bản có tên, nhắc giáo viên giữ file này trên máy.
+
+## Gắn tên lại để in
+
+- **AI trò chuyện trên web:** giáo viên gửi kèm Bảng mã hóa và nhờ in bảng có tên thì làm bằng mã: thay mã bằng họ tên trong file báo cáo, xuất file để giáo viên tải về. Không dán tên vào chat. Nhắc giáo viên: file có tên chỉ để in, không gửi lại cho AI.
+- **Agent trên máy giáo viên:** dùng công cụ `gan_ten`; bản có tên ghi ra `ban-in/`.
 
 ## Kiểm trước khi trả
 
 - Cả hai sheet đã ẩn danh: cột `Họ tên` chỉ còn mã `HS`, không còn tên.
 - `Số báo danh`, `Ngày sinh`, `Ghi chú` trống, cột vẫn giữ.
 - Cùng một em cùng một mã ở cả hai sheet; mã đúng 4 chữ số, cấp tăng dần, không trùng.
-- Bảng mã hóa không bị tải lên, không bị dán vào chat.
-- Đã nói rõ với giáo viên file nào để tải lên, file nào giữ lại.
+- Không họ tên, ngày sinh, số báo danh trong chat hay báo cáo.
+- Đã trả Bảng mã hóa cho giáo viên.

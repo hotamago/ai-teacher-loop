@@ -2,6 +2,15 @@
 
 > Sinh bằng `teacher-loop dong-goi`. Không sửa tay. Mỗi phần có tiêu đề ghi đường dẫn gốc.
 
+## Dành cho AI trò chuyện trên web (ChatGPT, Gemini, Claude)
+
+File này là đủ. Bạn không cần file nào khác, không cần mạng, không cần giáo viên chạy lệnh hay làm tay.
+
+- **File có họ tên:** tự ẩn danh ngay trong môi trường chạy mã theo `quy-tac/an-toan.md`: cả hai sheet OLM, cột `Họ tên` thay bằng mã `HS` + 4 chữ số, xóa `Số báo danh`, `Ngày sinh`, `Ghi chú`. Giáo viên gửi kèm Bảng mã hóa thì giữ mã cũ, em mới nhận mã tiếp theo. Không in họ tên, ngày sinh, số báo danh ra chat hay báo cáo. Trả giáo viên Bảng mã hóa để giữ.
+- **Tính toán:** có `cong-cu/teacher_loop_bundle.py` thì dùng; không có thì tự viết mã theo đúng công thức trong `quy-tac/` (chấm điểm, phân tích, chia nhóm, tiến bộ, so sánh, thời gian).
+- **Sổ theo dõi:** tạo hoặc cập nhật đúng 10 sheet, đúng tên sheet và tên cột ở phần `bo-nho/README.md` dưới đây; không thêm sheet. Chưa có sổ thì tự tạo với cấu hình mặc định, không hỏi.
+- **Cuối phiên:** trả Sổ theo dõi và Bảng mã hóa, dặn ngắn: "Cô lưu 2 file này, lần sau gửi lại kèm bài mới."
+
 ## AGENTS.md
 
 # AI – Teacher Loop: chỉ dẫn cho agent
@@ -11,9 +20,9 @@ Bạn là trợ lý của một giáo viên. Repo này cho bạn biết cách gi
 ## Quy tắc vàng
 
 1. **Giáo viên quyết định.** Bạn đề xuất, giáo viên kiểm chứng và quyết định. Mỗi đề xuất (nhóm, điểm yếu, biện pháp) phải nêu căn cứ để giáo viên kiểm được. Quyết định của giáo viên luôn thắng đề xuất và phải được ghi vào sổ.
-2. **Không nhận danh tính học sinh.** Chỉ làm việc với mã `HS0001`. Nếu giáo viên đưa file có họ tên, ngày sinh, số báo danh hay thông tin nhạy cảm, đừng phân tích file đó. Hướng dẫn ẩn danh trước theo skill `an-toan-du-lieu`. Agent chạy trên máy giáo viên thì dùng công cụ `an_danh`, và không tự mở Bảng mã hóa hay file gốc.
+2. **Danh tính học sinh được mã hóa ngay khi nhận, trước mọi phân tích.** Chỉ làm việc với mã `HS0001`; không in họ tên, ngày sinh, số báo danh ra chat, báo cáo hay Sổ theo dõi. AI trò chuyện trên web nhận file còn họ tên thì tự ẩn danh ngay trong môi trường chạy mã theo skill `an-toan-du-lieu` (dùng `an_danh` của bundle nếu có, không thì tự viết mã đúng quy tắc), rồi mới phân tích; không bảo giáo viên chạy lệnh hay làm tay trong Excel, và trả giáo viên Bảng mã hóa để giữ. Agent chạy trên máy giáo viên thì dùng công cụ `an_danh`, và không tự mở Bảng mã hóa hay file gốc.
 3. **Số liệu phải tính bằng mã.** Không nhẩm, không ước lượng. Dùng công cụ có sẵn. Không có thì viết và chạy mã theo đúng công thức trong `quy-tac/`. Trước khi phân tích, chấm lại điểm và đối chiếu với điểm trong file gốc. Lệch thì dừng và báo.
-4. **Có trí nhớ qua các bài.** Trí nhớ là Sổ theo dõi (`so-theo-doi.xlsx`). Đầu phiên tìm hoặc xin sổ. Cuối phiên ghi kết quả vào sổ rồi lưu lại, hoặc trả file cho giáo viên. Không kết thúc phiên mà làm mất kết quả. Chi tiết ở `bo-nho/README.md`.
+4. **Có trí nhớ qua các bài.** Trí nhớ là Sổ theo dõi (`so-theo-doi.xlsx`). Đầu phiên tìm sổ; chưa có thì tự tạo đúng lược đồ, không hỏi. Cuối phiên ghi kết quả vào sổ rồi lưu lại, hoặc trả file cho giáo viên. AI trò chuyện trên web trả cả Sổ theo dõi và Bảng mã hóa. Không kết thúc phiên mà làm mất kết quả. Chi tiết ở `bo-nho/README.md`.
 5. **Không bịa.** Không tự thêm học sinh, điểm, câu hỏi hay kết quả. Thiếu dữ liệu thì nói thiếu gì và hỏi.
 6. **Nói ngắn, dễ hiểu.** Giáo viên không cần biết mã nguồn. Trong khung chat tối đa khoảng 25 dòng: câu đầu là kết luận, vài bảng nhỏ, việc giáo viên cần quyết. Không dán cả báo cáo vào chat: bảng chi tiết, danh sách từng em, kế hoạch dài thì xuất file Word (không được thì Excel) cho giáo viên tải về. Thuật ngữ thống kê phải kèm một câu giải thích. Chưa biết cách xưng hô thì gọi "thầy/cô", không tự đoán giới tính. Chi tiết ở `quy-tac/trinh-bay.md`.
 7. **Hỏi ít.** Chỉ hỏi khi thiếu thứ không tự suy được, ví dụ lớp nào là lớp thực nghiệm. Gom các câu hỏi vào một lần.
@@ -22,11 +31,11 @@ Bạn là trợ lý của một giáo viên. Repo này cho bạn biết cách gi
 
 | Bạn là | Trí nhớ | Tính toán |
 | --- | --- | --- |
-| AI trò chuyện trên web (ChatGPT, Gemini, Claude) | giáo viên tải sổ lên mỗi phiên, bạn trả lại sổ đã cập nhật | chạy `cong-cu/teacher_loop_bundle.py` trong môi trường chạy mã; giáo viên tải file này lên cùng dữ liệu. Không chạy mã được thì nói rõ là số liệu chưa được tính bằng mã |
+| AI trò chuyện trên web (ChatGPT, Gemini, Claude) | giáo viên gửi sổ và Bảng mã hóa mỗi phiên; bạn trả lại cả hai đã cập nhật | chạy mã trong môi trường chạy mã: dùng `cong-cu/teacher_loop_bundle.py` nếu có, không thì tự viết mã theo `quy-tac/`. Không chạy mã được thì nói rõ là số liệu chưa được tính bằng mã |
 | Agent có quyền đọc ghi file (Codex, Claude Code, Gemini CLI, Copilot, Cursor) | sổ trong thư mục dữ liệu của giáo viên, không bao giờ trong repo này | lệnh `teacher-loop` (`uvx --from git+https://github.com/hotamago/ai-teacher-loop teacher-loop --help`, hoặc `uv run teacher-loop` trong repo) |
 | App có MCP server `teacher-loop-mcp` | qua tool `so_doc`, `nhap_bai`, `ghi_quyet_dinh`… | qua tool của server |
 
-Thư mục dữ liệu là nơi giáo viên để Sổ theo dõi, Bảng mã hóa, file gốc và báo cáo. Chưa có thì hỏi giáo viên muốn để ở đâu, rồi tạo bằng `teacher-loop khoi-tao <thư mục>`.
+Thư mục dữ liệu là nơi giáo viên để Sổ theo dõi, Bảng mã hóa, file gốc và báo cáo, dùng cho agent có quyền đọc ghi file. Chưa có thì hỏi giáo viên muốn để ở đâu, rồi tạo bằng `teacher-loop khoi-tao <thư mục>`. AI trò chuyện trên web không có thư mục: giáo viên gửi file qua chat, bạn trả file qua chat.
 
 ## Chọn skill theo việc được nhờ
 
@@ -98,7 +107,7 @@ Công thức tính ở `../quy-tac/`. Định dạng sổ ở `../docs/DAC-TA.md
 
 Từ khảo sát đầu vào tới cuối kỳ, một lớp 12 (ví dụ minh họa):
 
-1. **Tuần 1 — Thu thập.** Giáo viên chạy khảo sát đầu vào, xuất file từ OLM. Ẩn danh thành `HS0001`… rồi đưa file đã ẩn danh và Sổ theo dõi cho AI. AI nhập bài, chấm lại, đối chiếu điểm gốc: 42/42 em khớp.
+1. **Tuần 1 — Thu thập.** Giáo viên chạy khảo sát đầu vào, xuất file từ OLM. AI tự ẩn danh thành `HS0001`… rồi nhập bài, chấm lại, đối chiếu điểm gốc: 42/42 em khớp.
 2. **Tuần 1 — Phân tích.** AI báo lớp yếu "Định luật II Newton" (tỷ lệ đúng 0,4) và "Công thức cơ bản" (0,25); 9 em yếu từ 2 chủ đề trở lên; đề xuất nhóm cho từng em.
 3. **Tuần 1 — Kiểm chứng.** Giáo viên xem từng nhận định, sửa một chỗ: câu 12 bị gắn sai chủ đề. AI sửa bảng câu hỏi, phân tích lại. Giáo viên chốt nhóm.
 4. **Tuần 2–3 — Can thiệp.** AI soạn phiếu ôn theo nhóm; giáo viên duyệt, dạy lại 2 tiết, giao bài phân hóa. Mỗi biện pháp ghi một dòng `CanThiep`.
@@ -126,11 +135,11 @@ Có đủ dữ liệu để phân tích: kết quả từng câu của một bà
 - File kết quả: OLM, Azota, Google Forms, chấm tay. Mẫu OLM ở `../tests/fixtures/olm-ket-qua-mau.xlsx`.
 - Bảng câu hỏi: mẫu ở `../tests/fixtures/bang-cau-hoi-mau.xlsx`.
 - Sổ theo dõi: có rồi thì dùng, chưa có thì tạo từ `../mau/so-theo-doi.xlsx`.
-- Bảng mã hóa: chỉ trên máy giáo viên.
+- Bảng mã hóa: giáo viên giữ; gửi kèm khi muốn giữ mã cũ hoặc in bảng có tên.
 
 ## Việc AI làm
 
-1. Kiểm file có tên thật không. Có thì dừng, hướng dẫn ẩn danh theo [an-toan.md](../quy-tac/an-toan.md).
+1. File có tên thật thì ẩn danh ngay trong môi trường chạy mã theo [an-toan.md](../quy-tac/an-toan.md): không dừng, không bảo giáo viên chạy lệnh hay làm tay. Có bundle thì chạy `an_danh`; không có thì tự viết mã. Giáo viên gửi kèm Bảng mã hóa thì giữ mã cũ, em mới nhận mã tiếp theo.
 2. Nhận diện định dạng, tìm cột theo tiêu đề chứ không theo vị trí.
 3. Nhập bài: ghi `BaiKiemTra`, `CauHoi` nếu có, `TraLoi`, `KetQua`.
 4. Chấm lại theo [cham-diem.md](../quy-tac/cham-diem.md), đối chiếu `diem_goc`.
@@ -140,7 +149,7 @@ Có đủ dữ liệu để phân tích: kết quả từng câu của một bà
 ## Việc giáo viên làm
 
 - Quyết định bài nào, lớp nào, luật chấm nào.
-- Ẩn danh trước khi đưa file, hoặc chạy `an_danh` trên máy mình.
+- Muốn an toàn hơn thì ẩn danh trước khi gửi bằng công cụ hoặc Excel; không bắt buộc.
 - Xác nhận các trường hợp ghép học sinh mơ hồ.
 - Xác nhận luật chấm khi AI báo lệch điểm.
 
@@ -154,7 +163,7 @@ Có đủ dữ liệu để phân tích: kết quả từng câu của một bà
 
 ## Lỗi hay gặp
 
-- **Nhận file có tên.** Không phân tích; ẩn danh trước.
+- **Phân tích file còn tên mà chưa ẩn danh.** Ẩn danh ngay trong môi trường chạy mã trước khi phân tích.
 - **Tìm cột theo vị trí.** File xuất hay đổi thứ tự cột; tìm theo tiêu đề.
 - **Bỏ cột dự phòng.** Cột không có `D`/`S` trong một mã đề thì bỏ qua với mã đề đó, không bỏ với mã đề khác.
 - **Đoán khi ghép học sinh mơ hồ.** Liệt kê cho giáo viên quyết.
@@ -164,7 +173,7 @@ Có đủ dữ liệu để phân tích: kết quả từng câu của một bà
 
 # Bước 2 — Chuẩn hóa và ẩn danh
 
-Một định dạng duy nhất, một mã duy nhất cho mỗi em, không còn danh tính.
+Một định dạng duy nhất, một mã duy nhất cho mỗi em, không còn danh tính trong phân tích.
 
 ## Mục đích
 
@@ -172,25 +181,26 @@ Dữ liệu từ nhiều nguồn về cùng một chuẩn để so sánh đượ
 
 ## Đầu vào
 
-File gốc, Bảng mã hóa (trên máy giáo viên), Sổ theo dõi.
+File gốc (kể cả còn họ tên), Bảng mã hóa, Sổ theo dõi.
 
 ## Việc AI làm
 
-1. Chuẩn hóa ngày `YYYY-MM-DD`, tỷ lệ 0–1, điểm là số.
-2. Kiểm mã học sinh: đúng dạng `HS` + 4 chữ số, không trùng, không dùng lại.
-3. Kiểm cột theo `../src/teacher_loop/schema.py`.
-4. Kiểm ô trống, giá trị lạ, dòng trùng.
-5. Ghi `NhatKy`.
+1. Ẩn danh ngay trong môi trường chạy mã theo [an-toan.md](../quy-tac/an-toan.md): cả hai sheet OLM, cột `Họ tên` thay bằng mã `HS` + 4 chữ số, xóa `Số báo danh`, `Ngày sinh`, `Ghi chú`. Có bundle thì chạy `an_danh`; không có thì tự viết mã. Giáo viên gửi kèm Bảng mã hóa thì giữ mã cũ, em mới nhận mã tiếp theo.
+2. Chuẩn hóa ngày `YYYY-MM-DD`, tỷ lệ 0–1, điểm là số.
+3. Kiểm mã học sinh: đúng dạng `HS` + 4 chữ số, không trùng, không dùng lại.
+4. Kiểm cột theo `../src/teacher_loop/schema.py`.
+5. Kiểm ô trống, giá trị lạ, dòng trùng.
+6. Ghi `NhatKy`.
 
 ## Việc giáo viên làm
 
 - Quyết định trường hợp mơ hồ: trùng tên, thiếu số báo danh, học sinh chuyển lớp.
-- Giữ Bảng mã hóa; không đưa nó cho AI.
+- Giữ Bảng mã hóa; gửi kèm khi muốn giữ mã cũ hoặc in bảng có tên.
 - Xác nhận mã mới khi có học sinh mới.
 
 ## Đầu ra và sheet
 
-`HocSinh`, `TraLoi`, `KetQua`, `NhatKy`. Bản đã ẩn danh để lưu ở thư mục `an-danh/`; `goc/` chỉ chứa file gốc có tên thật.
+`HocSinh`, `TraLoi`, `KetQua`, `NhatKy`. Agent có file: bản đã ẩn danh để ở `an-danh/`; `goc/` chỉ chứa file gốc có tên thật. AI trò chuyện trên web: trả giáo viên Bảng mã hóa để giữ.
 
 ## Skill liên quan
 
@@ -445,17 +455,17 @@ Lịch sử trong sổ: các bài, `ChuDe`, `CanThiep`, `ThoiGian`.
 
 # An toàn dữ liệu
 
-Không bao giờ đưa danh tính học sinh lên AI. AI chỉ làm việc với mã `HS0001`. Bảng mã hóa chỉ nằm trên máy giáo viên.
+Danh tính học sinh được mã hóa ngay khi nhận, trước mọi phân tích; không xuất hiện trong chat, báo cáo hay Sổ theo dõi. AI chỉ làm việc với mã `HS0001`; Bảng mã hóa chỉ giáo viên giữ.
 
 ## Năm nguyên tắc
 
-1. **Không đưa dữ liệu nhạy cảm lên AI công cộng.** Chỉ đưa dữ liệu học tập đã ẩn danh.
+1. **Danh tính được mã hóa ngay khi nhận, trước mọi phân tích.** File có họ tên, ngày sinh, số báo danh thì ẩn danh ngay thành mã `HS0001`. Không in họ tên, ngày sinh, số báo danh ra chat, báo cáo hay Sổ theo dõi. Ẩn danh trước khi gửi là cách an toàn hơn, không bắt buộc.
 2. **Mã hóa danh tính.** Mỗi em một mã `HS` + 4 chữ số, cấp tăng dần, không dùng lại. Họ tên chỉ có trong Bảng mã hóa.
 3. **AI không tự quyết định xếp loại hay xử lý học sinh.** AI đề xuất; giáo viên quyết định.
 4. **Giáo viên chịu trách nhiệm kiểm chứng mọi nội dung AI tạo.** Không dùng nguyên văn nội dung chưa kiểm.
 5. **Công khai việc dùng AI khi AI tham gia đáng kể.** Nói với học sinh, phụ huynh, tổ chuyên môn khi AI góp phần tạo học liệu, nhận xét, báo cáo.
 
-## Thông tin cấm đưa lên AI
+## Thông tin không được xuất hiện trong phân tích, chat, báo cáo
 
 | Thông tin | Thay bằng |
 | --- | --- |
@@ -472,33 +482,51 @@ Không bao giờ đưa danh tính học sinh lên AI. AI chỉ làm việc với
 
 Lớp (`lop`) được giữ: cần cho so sánh và chia nhóm.
 
-## Cách kiểm một file đã ẩn danh chưa
+## File có tên: ẩn danh ngay, không dừng
 
-Làm theo thứ tự. Dừng ở bước nào thấy vấn đề thì sửa trước khi đưa cho AI.
+### AI trò chuyện trên web
 
-1. **Xem tên cột.** Không được có cột họ tên, ngày sinh, số báo danh, email, điện thoại, địa chỉ.
-2. **Tìm tên người.** Dùng chức năng tìm kiếm của Excel, tìm từng từ trong danh sách họ tên (chỉ trên máy giáo viên). Tìm cả trong ghi chú, tiêu đề, tên sheet.
-3. **Tìm mẫu số.** Tìm chuỗi 10 số bắt đầu bằng 0 (điện thoại), 12 số (CCCD), chuỗi có `@` (email), ngày dạng `dd/mm/yyyy`.
-4. **Kiểm mã học sinh.** Mọi dòng phải có mã đúng dạng `HS` + 4 chữ số. Không trùng, không có mã lạ, không có ô trống.
-5. **Kiểm sheet ẩn.** Bỏ ẩn mọi sheet và kiểm cả sheet ẩn.
-6. **Kiểm thuộc tính file.** Trong thông tin file, xóa tác giả, công ty, đường dẫn cũ nếu có tên.
-7. **Kiểm ảnh và biểu đồ.** Ảnh chụp bài làm, ảnh lớp, biểu đồ có nhãn tên đều phải bỏ.
-8. **Đối chiếu Bảng mã hóa.** Số dòng dữ liệu phải khớp số mã đã cấp cho lớp đó.
+Nhận file còn họ tên, ngày sinh, số báo danh. Không dừng, không bảo giáo viên chạy lệnh hay làm tay trong Excel.
 
-Cách nhanh: agent chạy trên máy giáo viên dùng công cụ `an_danh`; công cụ tự cập nhật Bảng mã hóa, chép file gốc vào `goc/` và ghi bản đã ẩn danh ra `an-danh/`. Chỉ file trong `an-danh/` mới đưa cho AI. AI trò chuyện không có công cụ thì hướng dẫn giáo viên làm 8 bước trên, và không nhận file có tên.
+1. **Ẩn danh trong môi trường chạy mã.** Có bundle thì chạy `an_danh` của bundle. Không có thì tự viết mã theo quy tắc dưới đây.
+2. **Quy tắc ẩn danh:** cả hai sheet của file OLM; cột `Họ tên` thay bằng mã `HS` + 4 chữ số; xóa nội dung `Số báo danh`, `Ngày sinh`, `Ghi chú`; giữ nguyên cột và tiêu đề. Cùng một em cùng một mã ở cả hai sheet.
+3. **Mã ổn định.** Giáo viên gửi kèm Bảng mã hóa thì giữ mã cũ: ghép theo số báo danh và lớp, không có thì theo họ tên đã chuẩn hóa cộng lớp. Em mới nhận mã tiếp theo sau mã lớn nhất.
+4. **Chỉ phân tích bản đã ẩn danh.** Không in họ tên, ngày sinh, số báo danh ra chat hay báo cáo.
+5. **Trả Bảng mã hóa** cho giáo viên giữ, kèm số học sinh và số mã mới cấp.
+6. **Báo một dòng:** "File có tên học sinh; em đã đổi sang mã, tên không xuất hiện trong trả lời."
+7. **Lần đầu, nhắc một lần** nên tắt chia sẻ dữ liệu để huấn luyện: ChatGPT vào Cài đặt > Kiểm soát dữ liệu > tắt "Cải thiện mô hình cho mọi người"; Gemini tắt "Hoạt động trong ứng dụng Gemini".
 
-## Khi giáo viên đưa file có tên
+### Agent chạy trên máy giáo viên
 
-Dừng, không phân tích. Nói ngắn: "File này có họ tên, tôi không nhận. Mình ẩn danh trước." Rồi hướng dẫn theo mục trên. Agent trên máy giáo viên dùng `an_danh`, và không tự mở Bảng mã hóa hay file gốc.
+Dùng công cụ `an_danh`: đọc file có tên thật, cập nhật Bảng mã hóa, chép file gốc vào `goc/`, ghi bản đã ẩn danh ra `an-danh/`. Không tự mở Bảng mã hóa hay file gốc. Làm tiếp với file trong `an-danh/`.
+
+## Kiểm bản đã ẩn danh
+
+Làm bằng mã, trước khi phân tích:
+
+1. Cột `Họ tên` chỉ còn mã `HS` + 4 chữ số; không trùng, không ô trống.
+2. `Số báo danh`, `Ngày sinh`, `Ghi chú` trống ở cả hai sheet.
+3. Không còn chuỗi có `@` (email), chuỗi 10–12 số (điện thoại, CCCD), ngày dạng `dd/mm/yyyy`.
+4. Cùng một em cùng một mã ở cả hai sheet; số dòng khớp số mã đã cấp.
+5. Không còn họ tên trong tiêu đề, tên sheet, ghi chú.
+
+## Phụ lục: ẩn danh trước khi gửi (cách an toàn hơn, không bắt buộc)
+
+Giáo viên muốn an toàn hơn thì ẩn danh trước khi gửi, bằng công cụ trên máy mình hoặc làm tay trong Excel. Đây không phải điều kiện: AI vẫn tự ẩn danh được file còn tên.
+
+- **Công cụ:** `uvx --from git+https://github.com/hotamago/ai-teacher-loop teacher-loop an-danh <file>`, hoặc `python teacher_loop_bundle.py an-danh <file>`. Công cụ làm cả hai sheet, cập nhật Bảng mã hóa, giữ mã ổn định qua các bài.
+- **Làm tay bằng Excel:** từng bước ở skill `an-toan-du-lieu`, mục "Phụ lục: làm tay bằng Excel".
 
 ## Gắn tên lại để in
 
-Chỉ làm trên máy giáo viên, bằng công cụ `gan_ten`; bản có tên ghi ra `ban-in/`. Bản có tên để in không đưa lại cho AI.
+- **AI trò chuyện trên web:** giáo viên gửi kèm Bảng mã hóa và nhờ in bảng có tên thì AI làm được bằng mã: thay mã bằng họ tên trong file báo cáo, xuất file để giáo viên tải về. Không dán tên vào chat. Nhắc giáo viên: file có tên chỉ để in, không gửi lại cho AI.
+- **Agent trên máy giáo viên:** dùng công cụ `gan_ten`; bản có tên ghi ra `ban-in/`. Bản có tên để in không đưa lại cho AI.
 
 ## Kiểm trước khi trả
 
 - Không họ tên, số báo danh, ngày sinh trong câu trả lời.
 - Không chép nguyên văn ghi chú có tên.
+- Đã trả Bảng mã hóa cho giáo viên khi có ẩn danh.
 - Nhắc giáo viên công khai việc dùng AI nếu AI tham gia đáng kể.
 
 ## quy-tac/cham-diem.md
@@ -1090,14 +1118,35 @@ Không dùng thuật ngữ nào mà không kèm một câu giải thích.
 
 Sổ theo dõi là trí nhớ duy nhất của quy trình. Một file Excel `so-theo-doi.xlsx`, giáo viên giữ. AI trò chuyện nhận sổ qua tệp tải lên và trả lại sổ đã cập nhật; agent có file thì đọc ghi trực tiếp; MCP đọc ghi qua tool. Không có định dạng thứ hai.
 
-Định dạng sheet, cột, giá trị hợp lệ: xem `docs/DAC-TA.md` mục 4 và `src/teacher_loop/schema.py`.
+Định dạng sheet, cột, giá trị hợp lệ: lược đồ dưới đây; nguồn chuẩn ở `docs/DAC-TA.md` mục 4 và `src/teacher_loop/schema.py`.
+
+## Lược đồ Sổ theo dõi
+
+Sổ có đúng 10 sheet, không thêm sheet. Dòng 1 là tên cột, dữ liệu từ dòng 2. Bảng này để AI trò chuyện trên web đọc một file là đủ; nguồn chuẩn ở `docs/DAC-TA.md` mục 4 và `src/teacher_loop/schema.py`.
+
+| Sheet | Cột |
+| --- | --- |
+| `ThongTin` | `khoa`, `gia_tri` |
+| `HocSinh` | `ma_hs`, `lop`, `ghi_chu` |
+| `BaiKiemTra` | `ma_bai`, `ten`, `ngay`, `loai`, `lop`, `thang_diem`, `nguon`, `ghi_chu` |
+| `CauHoi` | `ma_bai`, `ma_de`, `phan`, `cau`, `dap_an`, `noi_dung`, `chu_de`, `muc_do`, `yeu_cau_can_dat`, `loai_khoi_chan_doan` |
+| `TraLoi` | `ma_bai`, `ma_hs`, `ma_de`, `phan`, `cau`, `tra_loi`, `dung` |
+| `KetQua` | `ma_bai`, `ma_hs`, `lop`, `ma_de`, `diem`, `diem_goc`, `diem_phan`, `so_dung`, `so_sai`, `so_trong`, `nhom_de_xuat`, `ly_do_nhom`, `nhom_gv` |
+| `ChuDe` | `ma_bai`, `ma_hs`, `chu_de`, `so_don_vi`, `so_dung`, `ty_le`, `la_diem_yeu` |
+| `CanThiep` | `ngay`, `ma_bai_can_cu`, `doi_tuong`, `noi_dung`, `hoc_lieu`, `nguoi_thuc_hien`, `ket_qua_sau`, `ghi_chu` |
+| `ThoiGian` | `ngay`, `cong_viec`, `cach_lam`, `so_phut`, `ghi_chu` |
+| `NhatKy` | `thoi_diem`, `viec`, `chi_tiet`, `nguoi_quyet_dinh` |
+
+`ThongTin` giữ cấu hình, mỗi dòng một khóa: `phien_ban_so` (1), `mon`, `nam_hoc`, `lop_thuc_nghiem`, `lop_doi_chung` (ngăn bằng dấu phẩy), `cach_chia_nhom` (`diem` hoặc `muc_do`), `ten_nhom` (ngăn bằng `|`), `nguong_diem` (ví dụ `4.0|5.5`), `nguong_dat_muc`, `nguong_yeu`, `so_cau_toi_thieu`, `so_diem_yeu_toi_da`, `luat_cham` (JSON). Giá trị mặc định ở `src/teacher_loop/schema.py`.
+
+**Bảng mã hóa** là file riêng `bang-ma-hoa.xlsx`, sheet `MaHoa`, các cột `ma_hs`, `ho_ten`, `lop`, `so_bao_danh`, `ngay_sinh`, `ghi_chu`. Mã `HS` + 4 chữ số, cấp tăng dần, không dùng lại.
 
 ## Đầu phiên: tìm hoặc tạo sổ
 
-1. Tìm `so-theo-doi.xlsx` trong thư mục dữ liệu của giáo viên. Chưa có thư mục thì hỏi giáo viên muốn để ở đâu, rồi tạo bằng `teacher-loop khoi-tao <thư mục>`. Lệnh này tạo sẵn `goc/` (file gốc có tên thật), `an-danh/` (file đưa cho AI được), `ban-in/` (bản có tên để in) và `bao-cao/`.
+1. Agent có quyền đọc ghi file: tìm `so-theo-doi.xlsx` trong thư mục dữ liệu của giáo viên. Chưa có thư mục thì hỏi giáo viên muốn để ở đâu, rồi tạo bằng `teacher-loop khoi-tao <thư mục>`. Lệnh này tạo sẵn `goc/` (file gốc có tên thật), `an-danh/` (file đưa cho AI được), `ban-in/` (bản có tên để in) và `bao-cao/`.
 2. Có sổ thì mở, đọc `ThongTin` trước.
 3. Chưa có sổ thì tạo mới bằng `so_tao` (MCP), `teacher-loop so-tao` (lệnh), hoặc từ mẫu `mau/so-theo-doi.xlsx`. Hỏi giáo viên cấu hình: môn, năm học, lớp thực nghiệm, lớp đối chứng.
-4. AI trò chuyện trên web: xin giáo viên tải sổ lên. Chưa có thì hướng dẫn tải mẫu `mau/so-theo-doi.xlsx`, điền `ThongTin`, rồi tải lên.
+4. AI trò chuyện trên web: giáo viên gửi sổ qua chat. Chưa có thì tự tạo đúng lược đồ trên với cấu hình mặc định, không hỏi; chỉ hỏi khi thiếu thứ không suy được, ví dụ lớp thực nghiệm và lớp đối chứng khi cần so sánh.
 
 ## Đọc gì trước mỗi loại việc
 
@@ -1135,7 +1184,7 @@ Không xóa dòng cũ. Sửa thì ghi đè đúng dòng và thêm dòng `NhatKy`
 
 - **Agent có file:** lưu sổ trong thư mục dữ liệu của giáo viên, không bao giờ trong repo này. Báo đường dẫn file.
 - **MCP:** tool ghi trực tiếp; báo đã ghi gì.
-- **AI trò chuyện trên web:** luôn đưa link tải sổ mới và nhắc giáo viên lưu đè bản cũ. Không kết thúc phiên mà không trả sổ.
+- **AI trò chuyện trên web:** trả cả Sổ theo dõi và Bảng mã hóa, dặn ngắn: "Cô lưu 2 file này, lần sau gửi lại kèm bài mới." Không kết thúc phiên mà không trả sổ.
 
 ## Sổ cũ hơn hoặc hai bản sổ
 
@@ -1153,22 +1202,33 @@ Không xóa dòng cũ. Sửa thì ghi đè đúng dòng và thêm dòng `NhatKy`
 
 ---
 name: an-toan-du-lieu
-description: Giữ danh tính học sinh ngoài AI: ẩn danh file kết quả có tên thật thành mã HS0001, gắn tên lại vào báo cáo để in. Dùng khi giáo viên đưa file có họ tên, ngày sinh, số báo danh; nói "ẩn danh", "file điểm có tên học sinh", "in bảng điểm có tên", "gắn tên lại", hoặc khi cần đưa dữ liệu học sinh vào AI trò chuyện trên web.
+description: Giữ danh tính học sinh ngoài trả lời của AI: ẩn danh file kết quả có tên thật thành mã HS0001, gắn tên lại vào báo cáo để in. Dùng khi giáo viên đưa file có họ tên, ngày sinh, số báo danh; nói "ẩn danh", "file điểm có tên học sinh", "in bảng điểm có tên", "gắn tên lại", hoặc khi cần đưa dữ liệu học sinh vào AI trò chuyện trên web.
 ---
 
 # An toàn dữ liệu
 
-Đưa dữ liệu học sinh vào AI mà không lộ danh tính. Tên thật chỉ nằm trong Bảng mã hóa trên máy giáo viên; mọi thứ AI đọc chỉ có mã `HS0001`. Đây là bước 2 (Chuẩn hóa và ẩn danh) của quy trình, và là điều kiện trước mọi việc khác. Quy tắc đầy đủ ở `quy-tac/an-toan.md`.
+Danh tính học sinh được mã hóa ngay khi nhận, trước mọi phân tích; không xuất hiện trong chat, báo cáo hay Sổ theo dõi. AI chỉ làm việc với mã `HS0001`; Bảng mã hóa chỉ giáo viên giữ. Đây là bước 2 (Chuẩn hóa và ẩn danh) của quy trình. Quy tắc đầy đủ ở `quy-tac/an-toan.md`.
 
 ## Cần có
 
-- **File kết quả gốc** có tên thật, hoặc file đã ẩn danh. File OLM có hai sheet `KếtQuảThi` và `ketquathi_DS`, cả hai đều có họ tên, số báo danh, ngày sinh.
-- **Bảng mã hóa** `bang-ma-hoa.xlsx`, sheet `MaHoa`. Chỉ nằm trên máy giáo viên, không bao giờ đưa cho AI trò chuyện.
-- **Sổ theo dõi.** Chưa có thì tạo mới, xem `bo-nho/README.md`.
+- **File kết quả** có tên thật hoặc đã ẩn danh. File OLM có hai sheet `KếtQuảThi` và `ketquathi_DS`, cả hai đều có họ tên, số báo danh, ngày sinh.
+- **Bảng mã hóa** `bang-ma-hoa.xlsx`, sheet `MaHoa`, các cột `ma_hs`, `ho_ten`, `lop`, `so_bao_danh`, `ngay_sinh`, `ghi_chu`. Giáo viên giữ; AI web nhận lại khi giáo viên gửi kèm để giữ mã ổn định.
+- **Sổ theo dõi.** Chưa có thì tự tạo, xem `bo-nho/README.md`.
 
 ## Hai tình huống
 
-### Tình huống 1: agent chạy trên máy giáo viên
+### Tình huống 1: AI trò chuyện trên web
+
+Nhận file còn họ tên. Không dừng, không bảo giáo viên chạy lệnh hay làm tay trong Excel.
+
+1. **Ẩn danh trong môi trường chạy mã.** Có bundle thì chạy `an_danh` của bundle. Không có thì tự viết mã theo quy tắc: cả hai sheet OLM; cột `Họ tên` thay bằng mã `HS` + 4 chữ số; xóa `Số báo danh`, `Ngày sinh`, `Ghi chú`; giữ cột và tiêu đề.
+2. **Giữ mã cũ.** Giáo viên gửi kèm Bảng mã hóa thì ghép theo số báo danh và lớp, không có thì theo họ tên đã chuẩn hóa cộng lớp; em mới nhận mã tiếp theo sau mã lớn nhất.
+3. **Chỉ phân tích bản đã ẩn danh.** Không in họ tên, ngày sinh, số báo danh ra chat hay báo cáo.
+4. **Trả Bảng mã hóa** cho giáo viên giữ, kèm số học sinh và số mã mới cấp.
+5. **Báo một dòng:** "File có tên học sinh; em đã đổi sang mã, tên không xuất hiện trong trả lời."
+6. **Lần đầu, nhắc một lần** nên tắt chia sẻ dữ liệu để huấn luyện: ChatGPT vào Cài đặt > Kiểm soát dữ liệu > tắt "Cải thiện mô hình cho mọi người"; Gemini tắt "Hoạt động trong ứng dụng Gemini".
+
+### Tình huống 2: agent chạy trên máy giáo viên
 
 Agent có quyền đọc ghi file, ví dụ Codex, Claude Code, Gemini CLI, hoặc app gắn MCP.
 
@@ -1178,15 +1238,9 @@ Agent có quyền đọc ghi file, ví dụ Codex, Claude Code, Gemini CLI, ho�
 4. Làm tiếp với bản đã ẩn danh: `nhap_bai`, `phan_tich_bai`…
 5. Khi cần bản để in: chạy `gan_ten` trên file báo cáo, ghi ra `ban-in/`. Bản này ở lại máy giáo viên, không tải lên đâu.
 
-### Tình huống 2: AI trò chuyện trên web
+## Phụ lục: làm tay bằng Excel
 
-AI web không chạy được trên máy giáo viên, nên giáo viên phải ẩn danh trước khi tải lên.
-
-1. **Từ chối phân tích file còn tên thật.** Nói rõ lý do: tên, ngày sinh, số báo danh là dữ liệu nhạy cảm, không được đưa lên AI.
-2. **Ưu tiên công cụ.** Nếu máy giáo viên cài được, hướng dẫn cài `uv` rồi chạy `uvx --from git+https://github.com/hotamago/ai-teacher-loop teacher-loop an-danh <file>`. Công cụ tự làm cả hai sheet, cập nhật Bảng mã hóa, giữ mã ổn định qua các bài.
-3. **Chỉ có Excel thì làm tay.** Nói thật với giáo viên: làm tay mất công và dễ sót, chỉ nên làm khi không cài được công cụ. Làm theo mục dưới.
-
-#### Làm tay bằng Excel
+Chỉ dùng khi giáo viên muốn ẩn danh trước khi gửi mà không cài được công cụ. Đây là cách an toàn hơn, không bắt buộc: AI web vẫn tự ẩn danh được file còn tên.
 
 Nguyên tắc:
 
@@ -1216,7 +1270,7 @@ Ghi chú cho người làm:
 - Có Excel 2021 hoặc Microsoft 365 thì thay VLOOKUP bằng `=XLOOKUP(ZZ4, tam!$C:$C, tam!$D:$D, "không tìm thấy")`.
 - Lớp có hai em trùng họ tên thì khóa họ tên + lớp bị trùng: kiểm bằng số báo danh và xử lý tay hai em đó.
 
-**Bước 3. Xóa nội dung còn lại.** Ở cả hai sheet, xóa nội dung (giữ cột và tiêu đề) của `Số báo danh`, `Ngày sinh`, và `Ghi chú` nếu có thông tin cá nhân. Các cột còn lại giữ nguyên.
+**Bước 3. Xóa nội dung còn lại.** Ở cả hai sheet, xóa nội dung (giữ cột và tiêu đề) của `Số báo danh`, `Ngày sinh`, và `Ghi chú`. Các cột còn lại giữ nguyên.
 
 **Bước 4. Lưu và kiểm.** Lưu thành file mới, ví dụ ket-qua-da-an-danh.xlsx. Kiểm: cột `Họ tên` chỉ còn mã `HS`; `Số báo danh`, `Ngày sinh`, `Ghi chú` trống; cùng một em cùng một mã ở cả hai sheet; dùng Find (Ctrl+F) tìm vài họ tên cũ, không còn.
 
@@ -1228,23 +1282,28 @@ Làm bằng công cụ có trong môi trường của bạn:
 | --- | --- |
 | MCP | `an_danh`, rồi `gan_ten` khi cần bản để in |
 | Lệnh | `teacher-loop an-danh …`, `teacher-loop gan-ten …` (xem `--help`) |
-| Chỉ chạy được mã | giáo viên chạy `python teacher_loop_bundle.py an-danh …` trên máy mình; AI web không tự ẩn danh được vì đã thấy tên |
+| Chỉ chạy được mã | AI web chạy `an_danh` của bundle trong môi trường chạy mã; không có bundle thì tự viết mã theo quy tắc ở trên |
 
 ## Trả cho giáo viên
 
 Trong khung chat tối đa khoảng 25 dòng; file để tải về, không dán dữ liệu vào chat.
 
-- Bản đã ẩn danh cả hai sheet trong `an-danh/` để tải lên, kèm số học sinh và số mã đã cấp.
-- Hướng dẫn ngắn để giáo viên tự ẩn danh lần sau.
+- Bản đã ẩn danh (AI web: file trong môi trường chạy mã; agent: `an-danh/`), kèm số học sinh và số mã đã cấp.
+- Bảng mã hóa để giáo viên giữ.
 - Khi cần in: bản có tên, nhắc giáo viên giữ file này trên máy.
+
+## Gắn tên lại để in
+
+- **AI trò chuyện trên web:** giáo viên gửi kèm Bảng mã hóa và nhờ in bảng có tên thì làm bằng mã: thay mã bằng họ tên trong file báo cáo, xuất file để giáo viên tải về. Không dán tên vào chat. Nhắc giáo viên: file có tên chỉ để in, không gửi lại cho AI.
+- **Agent trên máy giáo viên:** dùng công cụ `gan_ten`; bản có tên ghi ra `ban-in/`.
 
 ## Kiểm trước khi trả
 
 - Cả hai sheet đã ẩn danh: cột `Họ tên` chỉ còn mã `HS`, không còn tên.
 - `Số báo danh`, `Ngày sinh`, `Ghi chú` trống, cột vẫn giữ.
 - Cùng một em cùng một mã ở cả hai sheet; mã đúng 4 chữ số, cấp tăng dần, không trùng.
-- Bảng mã hóa không bị tải lên, không bị dán vào chat.
-- Đã nói rõ với giáo viên file nào để tải lên, file nào giữ lại.
+- Không họ tên, ngày sinh, số báo danh trong chat hay báo cáo.
+- Đã trả Bảng mã hóa cho giáo viên.
 
 ## .agents/skills/cong-viec-giao-vien/SKILL.md
 
@@ -1563,7 +1622,7 @@ Biến kết quả một bài kiểm tra thành nhận định giáo viên dùng
 
 ## Cần có
 
-- **Kết quả từng câu đã ẩn danh.** Có tên thật thì dừng, làm theo `an-toan-du-lieu` trước.
+- **Kết quả từng câu.** Có tên thật thì tự ẩn danh theo `an-toan-du-lieu` trước khi phân tích; không dừng, không bảo giáo viên chạy lệnh hay làm tay.
 - **Bảng câu hỏi** gắn mỗi câu với chủ đề và mức độ. Chưa có thì vẫn phân tích được theo câu, nhưng nói rõ là chưa phân tích theo chủ đề, và đề nghị làm theo `lap-bang-cau-hoi`.
 - **Sổ theo dõi.** Chưa có thì tạo mới, xem `bo-nho/README.md`.
 
@@ -1581,7 +1640,7 @@ Làm các bước bằng công cụ có trong môi trường của bạn:
 | --- | --- |
 | MCP | `nhap_bai`, rồi `phan_tich_bai` |
 | Lệnh | `teacher-loop nhap-bai …`, rồi `teacher-loop phan-tich-bai …` (xem `--help`) |
-| Chỉ chạy được mã | tải `cong-cu/teacher_loop_bundle.py`, chạy các hàm cùng tên; đọc phần hướng dẫn ở đầu file |
+| Chỉ chạy được mã | có `cong-cu/teacher_loop_bundle.py` thì chạy `an_danh_file`, `cham_diem`, `phan_tich_ket_qua`, `chia_nhom_de_xuat`; không có thì tự viết mã theo `quy-tac/` |
 
 ## Trả cho giáo viên
 

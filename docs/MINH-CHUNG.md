@@ -10,7 +10,7 @@ Mỗi minh chứng trong bản sáng kiến: sinh ra ở bước nào, từ shee
 <thư mục>/
   AGENTS.md            chỉ dẫn cho agent khi mở thư mục này
   so-theo-doi.xlsx     Sổ theo dõi, trí nhớ duy nhất của quy trình
-  bang-ma-hoa.xlsx     Bảng mã hóa, chỉ trên máy giáo viên
+  bang-ma-hoa.xlsx     Bảng mã hóa, giáo viên giữ; AI web nhận khi giáo viên gửi kèm
   goc/                 file gốc có tên thật, đề, bảng câu hỏi; chỉ trên máy giáo viên
   an-danh/             file kết quả đã ẩn danh, đưa cho AI được
   ban-in/              bản có tên để in; chỉ trên máy giáo viên
@@ -56,6 +56,6 @@ Mỗi minh chứng trong bản sáng kiến: sinh ra ở bước nào, từ shee
 ## Nguyên tắc
 
 - Minh chứng phải tái tạo được: từ Sổ theo dõi và file trong `an-danh/`, chạy lại công cụ là ra đúng số trong báo cáo.
-- Không để họ tên trong `an-danh/` và `bao-cao/`. Bản có tên để in làm riêng trong `ban-in/`, trên máy giáo viên.
+- Không để họ tên trong `an-danh/` và `bao-cao/`. Bản có tên để in làm riêng trong `ban-in/`, trên máy giáo viên; AI web in bảng có tên bằng mã khi giáo viên gửi kèm Bảng mã hóa, không dán tên vào chat.
 - Mỗi lần xuất báo cáo, thêm một dòng `NhatKy` ghi tên file và ngày.
 - Prompt đã dùng lưu nguyên văn, kèm ngày và việc.

@@ -22,7 +22,7 @@ from teacher_loop.schema import (
 )
 from teacher_loop.store.templates import tao_bang_ma_hoa
 
-COT_NHAY_CAM = ("so_bao_danh", "ngay_sinh")
+COT_NHAY_CAM = ("so_bao_danh", "ngay_sinh", "ghi_chu")
 
 
 def _khoa_cot_ma_hoa(v) -> str | None:
@@ -201,7 +201,7 @@ def _kiem_con_ten(ws, cot_ten: int, tu_dong: int) -> list[str]:
 
 
 def _thay_trong_sheet(ws, ban_do: dict, dem: dict, cot_truoc: dict | None = None) -> dict | None:
-    """Thay họ tên bằng mã, xóa số báo danh và ngày sinh trong một sheet.
+    """Thay họ tên bằng mã, xóa số báo danh, ngày sinh và ghi chú trong một sheet.
 
     Sheet không có dòng tiêu đề (như ketquathi_DS) thì dùng bố cục cột của sheet trước.
     """
@@ -224,6 +224,8 @@ def _thay_trong_sheet(ws, ban_do: dict, dem: dict, cot_truoc: dict | None = None
                 cot["so_bao_danh"] = j
             elif key == "ngay sinh":
                 cot["ngay_sinh"] = j
+            elif key == "ghi chu":
+                cot["ghi_chu"] = j
             elif key == "lop":
                 cot["lop"] = j
         if "ho_ten" not in cot:
@@ -319,8 +321,8 @@ def an_danh_file(
         "file_an_danh": file_ra,
         "bang_ma_hoa": file_bang_ma_hoa,
         "canh_bao": [
-            "Kiểm tra cột ghi chú và tiêu đề: không để họ tên ở đó.",
-            "Bản đã ẩn danh chỉ có mã; Bảng mã hóa giữ trên máy giáo viên, không đưa cho AI.",
+            "Kiểm tra tiêu đề và tên sheet: không để họ tên ở đó.",
+            "Bản đã ẩn danh chỉ có mã; Bảng mã hóa giữ trên máy giáo viên, không đưa cho AI trò chuyện trừ khi giáo viên gửi kèm để giữ mã cũ hoặc in bảng có tên.",
         ],
     }
 

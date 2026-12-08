@@ -48,7 +48,7 @@ teacher-loop -d du-lieu an-danh tests/fixtures/olm-ket-qua-mau.xlsx
 
 **Kết quả:** 399 học sinh, 399 mã mới `HS0001`…`HS0399`. File gốc có tên được chép vào `goc/`; bản đã ẩn danh ghi ra `an-danh/olm-ket-qua-mau-an-danh.xlsx`. Bảng mã hóa chỉ nằm trên máy giáo viên.
 
-**AI trả lời:** "Đã ẩn danh 399 em. Từ giờ em chỉ làm việc với mã `HSxxxx`. Bảng mã hóa cô giữ lại, đừng tải lên AI."
+**AI trả lời:** "Đã ẩn danh 399 em. Từ giờ em chỉ làm việc với mã `HSxxxx`. Bảng mã hóa cô giữ lại; chỉ gửi kèm khi muốn giữ mã cũ hoặc in bảng có tên."
 
 ### Bước 3 — Nhập bài và chấm lại
 

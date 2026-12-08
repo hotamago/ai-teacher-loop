@@ -138,3 +138,47 @@ def test_gan_ten_mac_dinh_ghi_vao_ban_in(tmp_path):
     kq = services.gan_ten(thu_muc, bao_cao["file"])
     assert kq["file_gan_ten"] == os.path.join(thu_muc, "ban-in", os.path.basename(bao_cao["file"]).replace(".xlsx", "-co-ten.xlsx"))
     assert os.path.exists(kq["file_gan_ten"])
+
+
+def test_an_danh_xoa_ca_ghi_chu_o_ca_hai_sheet(file_co_ten, tmp_path):
+    import openpyxl
+
+    file_co_ten_path, _ = file_co_ten
+    wb = openpyxl.load_workbook(file_co_ten_path)
+    wb["KếtQuảThi"]["E4"] = "ghi chú có tên riêng"
+    wb["ketquathi_DS"]["E4"] = "ghi chú có tên riêng"
+    path = str(tmp_path / "co-ghi-chu.xlsx")
+    wb.save(path)
+    thu_muc = str(tmp_path / "du-lieu")
+    services.so_tao(thu_muc, CAU_HINH_MAU)
+    kq = services.an_danh(thu_muc, path)
+    wb = openpyxl.load_workbook(kq["file_an_danh"])
+    for ten_sheet in ("KếtQuảThi", "ketquathi_DS"):
+        ws = wb[ten_sheet]
+        assert ws["E4"].value in (None, ""), f"{ten_sheet}: Ghi chú chưa bị xóa"
+        assert str(ws["B4"].value).startswith("HS"), f"{ten_sheet}: Họ tên chưa thành mã"
+
+
+def test_an_danh_giu_ma_cu_khi_da_co_bang_ma_hoa(file_co_ten, tmp_path):
+    import openpyxl
+
+    file_co_ten_path, ten_list = file_co_ten
+    thu_muc = str(tmp_path / "du-lieu")
+    services.so_tao(thu_muc, CAU_HINH_MAU)
+    kq1 = services.an_danh(thu_muc, file_co_ten_path)
+    # Bài sau: cùng học sinh, chỉ giữ 5 em đầu; mã phải giữ nguyên, không cấp lại.
+    wb = openpyxl.load_workbook(file_co_ten_path)
+    ws1 = wb["KếtQuảThi"]
+    ws2 = wb["ketquathi_DS"]
+    ws1.delete_rows(9, ws1.max_row - 8)
+    ws2.delete_rows(9, ws2.max_row - 8)
+    path2 = str(tmp_path / "bai-sau.xlsx")
+    wb.save(path2)
+    kq2 = services.an_danh(thu_muc, path2)
+    assert kq2["so_ma_moi"] == 0
+    assert kq2["so_khop"] == 5
+    wb1 = openpyxl.load_workbook(kq1["file_an_danh"])
+    wb2 = openpyxl.load_workbook(kq2["file_an_danh"])
+    ma1 = [wb1["KếtQuảThi"][f"B{r}"].value for r in range(4, 9)]
+    ma2 = [wb2["KếtQuảThi"][f"B{r}"].value for r in range(4, 9)]
+    assert ma1 == ma2

@@ -2,14 +2,35 @@
 
 Sổ theo dõi là trí nhớ duy nhất của quy trình. Một file Excel `so-theo-doi.xlsx`, giáo viên giữ. AI trò chuyện nhận sổ qua tệp tải lên và trả lại sổ đã cập nhật; agent có file thì đọc ghi trực tiếp; MCP đọc ghi qua tool. Không có định dạng thứ hai.
 
-Định dạng sheet, cột, giá trị hợp lệ: xem `docs/DAC-TA.md` mục 4 và `src/teacher_loop/schema.py`.
+Định dạng sheet, cột, giá trị hợp lệ: lược đồ dưới đây; nguồn chuẩn ở `docs/DAC-TA.md` mục 4 và `src/teacher_loop/schema.py`.
+
+## Lược đồ Sổ theo dõi
+
+Sổ có đúng 10 sheet, không thêm sheet. Dòng 1 là tên cột, dữ liệu từ dòng 2. Bảng này để AI trò chuyện trên web đọc một file là đủ; nguồn chuẩn ở `docs/DAC-TA.md` mục 4 và `src/teacher_loop/schema.py`.
+
+| Sheet | Cột |
+| --- | --- |
+| `ThongTin` | `khoa`, `gia_tri` |
+| `HocSinh` | `ma_hs`, `lop`, `ghi_chu` |
+| `BaiKiemTra` | `ma_bai`, `ten`, `ngay`, `loai`, `lop`, `thang_diem`, `nguon`, `ghi_chu` |
+| `CauHoi` | `ma_bai`, `ma_de`, `phan`, `cau`, `dap_an`, `noi_dung`, `chu_de`, `muc_do`, `yeu_cau_can_dat`, `loai_khoi_chan_doan` |
+| `TraLoi` | `ma_bai`, `ma_hs`, `ma_de`, `phan`, `cau`, `tra_loi`, `dung` |
+| `KetQua` | `ma_bai`, `ma_hs`, `lop`, `ma_de`, `diem`, `diem_goc`, `diem_phan`, `so_dung`, `so_sai`, `so_trong`, `nhom_de_xuat`, `ly_do_nhom`, `nhom_gv` |
+| `ChuDe` | `ma_bai`, `ma_hs`, `chu_de`, `so_don_vi`, `so_dung`, `ty_le`, `la_diem_yeu` |
+| `CanThiep` | `ngay`, `ma_bai_can_cu`, `doi_tuong`, `noi_dung`, `hoc_lieu`, `nguoi_thuc_hien`, `ket_qua_sau`, `ghi_chu` |
+| `ThoiGian` | `ngay`, `cong_viec`, `cach_lam`, `so_phut`, `ghi_chu` |
+| `NhatKy` | `thoi_diem`, `viec`, `chi_tiet`, `nguoi_quyet_dinh` |
+
+`ThongTin` giữ cấu hình, mỗi dòng một khóa: `phien_ban_so` (1), `mon`, `nam_hoc`, `lop_thuc_nghiem`, `lop_doi_chung` (ngăn bằng dấu phẩy), `cach_chia_nhom` (`diem` hoặc `muc_do`), `ten_nhom` (ngăn bằng `|`), `nguong_diem` (ví dụ `4.0|5.5`), `nguong_dat_muc`, `nguong_yeu`, `so_cau_toi_thieu`, `so_diem_yeu_toi_da`, `luat_cham` (JSON). Giá trị mặc định ở `src/teacher_loop/schema.py`.
+
+**Bảng mã hóa** là file riêng `bang-ma-hoa.xlsx`, sheet `MaHoa`, các cột `ma_hs`, `ho_ten`, `lop`, `so_bao_danh`, `ngay_sinh`, `ghi_chu`. Mã `HS` + 4 chữ số, cấp tăng dần, không dùng lại.
 
 ## Đầu phiên: tìm hoặc tạo sổ
 
-1. Tìm `so-theo-doi.xlsx` trong thư mục dữ liệu của giáo viên. Chưa có thư mục thì hỏi giáo viên muốn để ở đâu, rồi tạo bằng `teacher-loop khoi-tao <thư mục>`. Lệnh này tạo sẵn `goc/` (file gốc có tên thật), `an-danh/` (file đưa cho AI được), `ban-in/` (bản có tên để in) và `bao-cao/`.
+1. Agent có quyền đọc ghi file: tìm `so-theo-doi.xlsx` trong thư mục dữ liệu của giáo viên. Chưa có thư mục thì hỏi giáo viên muốn để ở đâu, rồi tạo bằng `teacher-loop khoi-tao <thư mục>`. Lệnh này tạo sẵn `goc/` (file gốc có tên thật), `an-danh/` (file đưa cho AI được), `ban-in/` (bản có tên để in) và `bao-cao/`.
 2. Có sổ thì mở, đọc `ThongTin` trước.
 3. Chưa có sổ thì tạo mới bằng `so_tao` (MCP), `teacher-loop so-tao` (lệnh), hoặc từ mẫu `mau/so-theo-doi.xlsx`. Hỏi giáo viên cấu hình: môn, năm học, lớp thực nghiệm, lớp đối chứng.
-4. AI trò chuyện trên web: xin giáo viên tải sổ lên. Chưa có thì hướng dẫn tải mẫu `mau/so-theo-doi.xlsx`, điền `ThongTin`, rồi tải lên.
+4. AI trò chuyện trên web: giáo viên gửi sổ qua chat. Chưa có thì tự tạo đúng lược đồ trên với cấu hình mặc định, không hỏi; chỉ hỏi khi thiếu thứ không suy được, ví dụ lớp thực nghiệm và lớp đối chứng khi cần so sánh.
 
 ## Đọc gì trước mỗi loại việc
 
@@ -47,7 +68,7 @@ Không xóa dòng cũ. Sửa thì ghi đè đúng dòng và thêm dòng `NhatKy`
 
 - **Agent có file:** lưu sổ trong thư mục dữ liệu của giáo viên, không bao giờ trong repo này. Báo đường dẫn file.
 - **MCP:** tool ghi trực tiếp; báo đã ghi gì.
-- **AI trò chuyện trên web:** luôn đưa link tải sổ mới và nhắc giáo viên lưu đè bản cũ. Không kết thúc phiên mà không trả sổ.
+- **AI trò chuyện trên web:** trả cả Sổ theo dõi và Bảng mã hóa, dặn ngắn: "Cô lưu 2 file này, lần sau gửi lại kèm bài mới." Không kết thúc phiên mà không trả sổ.
 
 ## Sổ cũ hơn hoặc hai bản sổ
 

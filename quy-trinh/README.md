@@ -33,7 +33,7 @@ Công thức tính ở `../quy-tac/`. Định dạng sổ ở `../docs/DAC-TA.md
 
 Từ khảo sát đầu vào tới cuối kỳ, một lớp 12 (ví dụ minh họa):
 
-1. **Tuần 1 — Thu thập.** Giáo viên chạy khảo sát đầu vào, xuất file từ OLM. Ẩn danh thành `HS0001`… rồi đưa file đã ẩn danh và Sổ theo dõi cho AI. AI nhập bài, chấm lại, đối chiếu điểm gốc: 42/42 em khớp.
+1. **Tuần 1 — Thu thập.** Giáo viên chạy khảo sát đầu vào, xuất file từ OLM. AI tự ẩn danh thành `HS0001`… rồi nhập bài, chấm lại, đối chiếu điểm gốc: 42/42 em khớp.
 2. **Tuần 1 — Phân tích.** AI báo lớp yếu "Định luật II Newton" (tỷ lệ đúng 0,4) và "Công thức cơ bản" (0,25); 9 em yếu từ 2 chủ đề trở lên; đề xuất nhóm cho từng em.
 3. **Tuần 1 — Kiểm chứng.** Giáo viên xem từng nhận định, sửa một chỗ: câu 12 bị gắn sai chủ đề. AI sửa bảng câu hỏi, phân tích lại. Giáo viên chốt nhóm.
 4. **Tuần 2–3 — Can thiệp.** AI soạn phiếu ôn theo nhóm; giáo viên duyệt, dạy lại 2 tiết, giao bài phân hóa. Mỗi biện pháp ghi một dòng `CanThiep`.

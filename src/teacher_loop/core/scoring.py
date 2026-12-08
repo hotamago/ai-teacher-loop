@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from teacher_loop.core.models import BanGhiHocSinh, DonVi, KetQuaCham, KhoaDonVi
 from teacher_loop.core.stats import lam_tron
-from teacher_loop.core.text import chuan_hoa_tra_loi, so_khop
+from teacher_loop.core.text import chuan_hoa_tra_loi, la_ma_hs, so_khop
 from teacher_loop.errors import TeacherLoopError
 
 
@@ -16,6 +16,15 @@ def _dung_cua(ban_ghi: BanGhiHocSinh, dv: DonVi) -> int | None:
     if khop is None:
         return None
     return 1 if khop else 0
+
+
+def ma_hs_cua(ban_ghi: BanGhiHocSinh) -> str:
+    """Mã học sinh của một dòng: cột mã, không có thì cột Họ tên khi đã ẩn danh (chứa mã HS)."""
+    if ban_ghi.ma_hs:
+        return ban_ghi.ma_hs.upper()
+    if la_ma_hs(ban_ghi.ho_ten):
+        return ban_ghi.ho_ten.upper()
+    return ""
 
 
 def gom_theo_phan(don_vis: list[DonVi]) -> dict[str, list[DonVi]]:
@@ -93,7 +102,7 @@ def cham_diem(
             )
     tong = lam_tron(sum(diem_phan.values()), 2)
     return KetQuaCham(
-        ma_hs=ban_ghi.ma_hs,
+        ma_hs=ma_hs_cua(ban_ghi),
         lop=ban_ghi.lop,
         ma_de=ban_ghi.ma_de,
         diem=tong,
@@ -202,7 +211,7 @@ def cham_diem_truc_tiep(
             so_sai += 1
     tong = lam_tron(sum(diem_phan.values()), 2)
     return KetQuaCham(
-        ma_hs=ban_ghi.ma_hs,
+        ma_hs=ma_hs_cua(ban_ghi),
         lop=ban_ghi.lop,
         ma_de=ban_ghi.ma_de,
         diem=tong,

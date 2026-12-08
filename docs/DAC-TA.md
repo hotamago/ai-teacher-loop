@@ -8,7 +8,7 @@ Một bộ kiến thức để **agent AI cá nhân của giáo viên** làm đ�
 
 Ba cách dùng, từ dễ đến đầy đủ:
 
-1. **AI trò chuyện trên web** (ChatGPT, Gemini, Claude). Giáo viên dán link repo, nói nhu cầu, đưa file. AI đọc `README.md` và `AGENTS.md` qua link, làm theo quy trình, tính toán trong môi trường chạy mã của nó. Trí nhớ là file Sổ theo dõi giáo viên giữ và đưa lại mỗi lần.
+1. **AI trò chuyện trên web** (ChatGPT, Gemini, Claude). Giáo viên dán link repo, nói nhu cầu, gửi file kết quả (kể cả còn họ tên). AI đọc `README.md` và `AGENTS.md` qua link, tự ẩn danh trong môi trường chạy mã, làm theo quy trình, tính toán bằng mã. Trí nhớ là Sổ theo dõi và Bảng mã hóa giáo viên gửi kèm mỗi phiên và nhận lại sau khi AI cập nhật.
 2. **Agent có quyền đọc ghi file** (Codex, Claude Code, Gemini CLI, Copilot, Cursor, OpenCode). Mở repo, hoặc cài skill vào máy rồi làm việc trong thư mục dữ liệu của giáo viên. Agent tự đọc `AGENTS.md`, tự nạp skill phù hợp, chạy công cụ Python có sẵn, đọc ghi Sổ theo dõi.
 3. **App hỗ trợ MCP.** Gắn server `teacher-loop-mcp`. Agent gọi tool để đọc ghi Sổ theo dõi và tính số liệu bằng mã cố định.
 
@@ -18,7 +18,7 @@ Cả ba cách dùng chung một quy trình, một bộ quy tắc, và một đ�
 
 1. **AI đề xuất, giáo viên kiểm chứng, giáo viên quyết định.** Mọi đề xuất (nhóm, điểm yếu, biện pháp) đều có chỗ cho quyết định của giáo viên. Quyết định đó được ghi lại và luôn thắng đề xuất.
 2. **Số liệu phải tính bằng mã và tự kiểm.** AI không nhẩm số. Có công cụ thì dùng công cụ. Không có thì AI viết và chạy mã theo đúng công thức trong `quy-tac/`. Luôn chấm lại điểm và đối chiếu với điểm trong file gốc trước khi phân tích.
-3. **Không đưa danh tính học sinh lên AI.** Tên thật chỉ nằm trong Bảng mã hóa, giữ trên máy giáo viên. Mọi thứ AI đọc chỉ có mã `HS0001`. Bản có tên để in thì gắn tên ở máy giáo viên.
+3. **Danh tính học sinh được mã hóa ngay khi nhận, trước mọi phân tích.** File có họ tên thì AI tự ẩn danh thành mã `HS0001` ngay trong môi trường chạy mã; họ tên, ngày sinh, số báo danh không xuất hiện trong chat, báo cáo hay Sổ theo dõi. Bảng mã hóa chỉ giáo viên giữ; AI web nhận lại khi giáo viên gửi kèm để giữ mã ổn định và để in bảng có tên. Ẩn danh trước khi gửi là cách an toàn hơn, không bắt buộc. Bản có tên để in thì gắn tên ở máy giáo viên hoặc bằng mã trong môi trường chạy mã, không dán tên vào chat.
 4. **Tổng quát.** Không gắn với một trường, một môn hay một nền tảng. Luật chấm, chủ đề, mức độ, ngưỡng nhóm là cấu hình. Mặc định đặt sẵn cho đề Toán THPT cấu trúc 2025 và file xuất của OLM, vì đó là trường hợp đầu tiên dùng thật.
 5. **Agent tự biết dùng.** Tài liệu viết để agent đọc và tự chọn việc theo yêu cầu của giáo viên. Không bắt giáo viên học lệnh. Mỗi skill có mô tả đủ rõ để agent biết khi nào cần nạp.
 6. **Repo trung lập, công khai được.** Không có dữ liệu thật, tên thật, tên trường thật. Ví dụ chỉ dùng dữ liệu đã ẩn danh trong `tests/fixtures/`.
@@ -71,14 +71,14 @@ Quy ước chung:
 | `ThoiGian` | `ngay`, `cong_viec`, `cach_lam`, `so_phut`, `ghi_chu` | `cach_lam`: `truoc-ai` hoặc `co-ai` |
 | `NhatKy` | `thoi_diem`, `viec`, `chi_tiet`, `nguoi_quyet_dinh` | mọi lần AI ghi sổ, mọi quyết định của giáo viên |
 
-**Bảng mã hóa** là file riêng `bang-ma-hoa.xlsx`, sheet `MaHoa`, các cột `ma_hs`, `ho_ten`, `lop`, `so_bao_danh`, `ngay_sinh`, `ghi_chu`. File này chỉ nằm trên máy giáo viên, không bao giờ đưa cho AI trò chuyện. Mã `HS` + 4 chữ số, cấp tăng dần, không dùng lại.
+**Bảng mã hóa** là file riêng `bang-ma-hoa.xlsx`, sheet `MaHoa`, các cột `ma_hs`, `ho_ten`, `lop`, `so_bao_danh`, `ngay_sinh`, `ghi_chu`. Giáo viên giữ file này; AI trò chuyện trên web nhận lại khi giáo viên gửi kèm để giữ mã ổn định qua các bài và để in bảng có tên, nhưng không in họ tên ra chat. Mã `HS` + 4 chữ số, cấp tăng dần, không dùng lại.
 
 Ghép học sinh giữa các bài: trùng số báo danh và lớp thì là một người. Không có số báo danh thì so họ tên đã chuẩn hóa (NFC, bỏ khoảng trắng thừa, không phân biệt hoa thường) cộng lớp. Mơ hồ thì không đoán, liệt kê cho giáo viên quyết.
 
 Giao thức một phiên làm việc (chi tiết ở `bo-nho/README.md`):
-1. Đầu phiên, AI hỏi hoặc tìm Sổ theo dõi. Chưa có thì tạo từ mẫu.
+1. Đầu phiên, AI tìm Sổ theo dõi. Chưa có thì tự tạo đúng lược đồ ở mục 4, không hỏi; chỉ hỏi khi thiếu thứ không suy được.
 2. AI đọc `ThongTin` để biết cấu hình, đọc các sheet liên quan tới việc được nhờ.
-3. Cuối phiên, AI ghi kết quả vào sổ, thêm dòng `NhatKy`, rồi trả sổ cho giáo viên hoặc lưu lại. Không bao giờ kết thúc mà làm mất kết quả đã tính.
+3. Cuối phiên, AI ghi kết quả vào sổ, thêm dòng `NhatKy`, rồi trả sổ cho giáo viên hoặc lưu lại. AI trò chuyện trên web trả cả Sổ theo dõi và Bảng mã hóa. Không bao giờ kết thúc mà làm mất kết quả đã tính.
 
 ## 5. Đầu vào
 

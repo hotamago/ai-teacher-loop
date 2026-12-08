@@ -99,3 +99,42 @@ def test_bundle_help(bundle_co_mat):
     r = _chay(["--help"])
     assert r.returncode == 0
     assert "teacher-loop" in r.stdout
+
+
+def test_bundle_an_danh_roi_cham_dung_ma_va_chia_nhom(bundle_co_mat, tmp_path):
+    """Luồng AI web: ẩn danh bằng bundle rồi chấm thẳng; mã lấy từ cột Họ tên, nhóm 351/37/11."""
+    script = tmp_path / "web.py"
+    script.write_text(
+        "\n".join(
+            [
+                "import json, sys",
+                f"sys.path.insert(0, {os.path.dirname(BUNDLE)!r})",
+                "from teacher_loop_bundle import (",
+                "    an_danh_file, doc_olm, doc_bang_cau_hoi, cham_diem, tu_kiem, chia_nhom_de_xuat,",
+                "    tao_bang_ma_hoa, THONG_TIN_MAC_DINH,",
+                ")",
+                f"bmd = {str(tmp_path / 'bang-ma-hoa.xlsx')!r}",
+                "tao_bang_ma_hoa(bmd)",
+                f"du = doc_olm({OLM!r})",
+                f"ra = {str(tmp_path / 'an-danh.xlsx')!r}",
+                "kq_an_danh = an_danh_file(" + f"{OLM!r}, ra, bmd, du.hoc_sinh" + ")",
+                "du = doc_olm(ra)",
+                f"don_vis, _ = doc_bang_cau_hoi({BANG_CAU_HOI!r})",
+                "luat = json.loads(THONG_TIN_MAC_DINH['luat_cham'])",
+                "kq = [cham_diem(bg, [d for d in don_vis if d.ma_de == bg.ma_de], luat, du.don_vi_hop_le.get(bg.ma_de)) for bg in du.hoc_sinh]",
+                "nhom = chia_nhom_de_xuat(kq, don_vis, THONG_TIN_MAC_DINH)",
+                "from collections import Counter",
+                "print(kq_an_danh['so_ma_moi'], len(tu_kiem(kq)), all(k.ma_hs.startswith('HS') for k in kq), sorted(Counter(v['nhom'] for v in nhom.values()).items()))",
+            ]
+        ),
+        encoding="utf-8",
+    )
+    r = subprocess.run(
+        [sys.executable, "-I", str(script)],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        timeout=180,
+    )
+    assert r.returncode == 0, r.stderr
+    assert r.stdout.strip() == "399 0 True [(1, 351), (2, 37), (3, 11)]"
