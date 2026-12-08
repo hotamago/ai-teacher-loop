@@ -33,3 +33,12 @@ jobs:
 
       - name: Kiểm dong-goi không làm đổi file nào
         run: git diff --exit-code
+
+      - name: Chạy ví dụ trọn vòng (Linux)
+        if: runner.os == 'Linux'
+        run: bash vi-du/chay-vi-du.sh
+
+      - name: Chạy ví dụ trọn vòng (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./vi-du/chay-vi-du.ps1

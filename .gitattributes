@@ -1,0 +1,11 @@
+# Giữ xuống dòng LF trong working tree trên mọi hệ điều hành để dong-goi ra file giống hệt.
+* text=auto eol=lf
+
+# File nhị phân: không chuyển đổi xuống dòng.
+*.xlsx binary
+*.docx binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.zip binary

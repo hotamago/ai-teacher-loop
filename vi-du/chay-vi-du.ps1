@@ -2,6 +2,13 @@
 # Dùng: powershell -ExecutionPolicy Bypass -File vi-du\chay-vi-du.ps1
 # Cần: uv (https://docs.astral.sh/uv). Chạy từ đâu cũng được; script tự về thư mục repo.
 $ErrorActionPreference = "Stop"
+# Console Windows mặc định cp1252: đặt UTF-8 để đọc đúng tiếng Việt từ lệnh con.
+try {
+    [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+    $OutputEncoding = [System.Text.Encoding]::UTF8
+} catch {
+    # Không có console (CI): bỏ qua.
+}
 
 Set-Location (Join-Path $PSScriptRoot "..")
 $Repo = (Get-Location).Path

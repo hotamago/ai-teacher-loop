@@ -211,6 +211,12 @@ def _ten_cap_module(tree: ast.Module) -> list[str]:
     return ten
 
 
+def _doc_text(path: str) -> str:
+    """Đọc file văn bản nguồn, chuẩn hóa xuống dòng về LF để đầu ra giống nhau trên mọi hệ điều hành."""
+    with open(path, encoding="utf-8", newline="") as f:
+        return f.read().replace("\r\n", "\n").replace("\r", "\n")
+
+
 def tao_bundle(thu_muc_repo: str) -> str:
     """Gộp các module theo thứ tự cố định thành một file Python. Báo lỗi nếu trùng tên cấp module."""
     goc = os.path.join(thu_muc_repo, "src", "teacher_loop")
@@ -225,7 +231,7 @@ def tao_bundle(thu_muc_repo: str) -> str:
                 f"Không thấy module '{rel}' để gộp bundle.",
                 "Chạy dong-goi trong repo ai-teacher-loop đầy đủ.",
             )
-        src = open(path, encoding="utf-8").read()
+        src = _doc_text(path)
         tree = ast.parse(src)
         skip: list[tuple[int, int]] = []
         if (
@@ -290,7 +296,7 @@ def tao_bundle(thu_muc_repo: str) -> str:
 
 
 def _doc_file(path: str) -> str:
-    return open(path, encoding="utf-8").read().strip()
+    return _doc_text(path).strip()
 
 
 def tao_llms_full(thu_muc_repo: str) -> str:

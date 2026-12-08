@@ -27,17 +27,15 @@ def test_doc_olm_co_ban():
     assert len(du.don_vi_hop_le["0101"]) == 34
 
 
-def test_la_olm_va_bang_tong_quat():
+def test_la_olm_va_bang_tong_quat(tmp_path):
     du = doc_olm(OLM)
     assert du.hoc_sinh
     wb = openpyxl.Workbook()
     ws = wb.active
     ws.append(["Họ tên", "Lớp", "Câu 1", "Câu 2"])
     ws.append(["HS0001", "12A1", "D", "S"])
-    path = "/tmp/khong-dung.xlsx"
+    path = str(tmp_path / "bang-tong-quat.xlsx")
     wb.save(path)
-    with open(path, "rb"):
-        pass
     du2 = doc_bang_tong_quat(path)
     assert len(du2.hoc_sinh) == 1
     assert du2.hoc_sinh[0].dung[("I", "1")] == 1

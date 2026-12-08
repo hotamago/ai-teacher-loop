@@ -2272,7 +2272,11 @@ def _on_dinh_core_xml(data: bytes) -> bytes:
 
 
 def on_dinh_zip(path: str) -> None:
-    """Ghi lại file zip với thời gian cố định để hai lần chạy ra byte giống hệt."""
+    """Ghi lại file zip với thời gian cố định để hai lần chạy ra byte giống hệt.
+
+    create_system cố định bằng 3 (Unix): mặc định của zipfile là 0 trên Windows và 3 trên
+    Unix, làm file sinh ra khác nhau giữa các hệ điều hành.
+    """
     tam = path + ".tam"
     with zipfile.ZipFile(path) as zin, zipfile.ZipFile(tam, "w", zipfile.ZIP_DEFLATED) as zout:
         for item in zin.infolist():
@@ -2281,6 +2285,7 @@ def on_dinh_zip(path: str) -> None:
                 data = _on_dinh_core_xml(data)
             info = zipfile.ZipInfo(item.filename, date_time=(1980, 1, 1, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
+            info.create_system = 3
             info.external_attr = item.external_attr
             zout.writestr(info, data)
     os.replace(tam, path)
@@ -4845,7 +4850,17 @@ def _in_dep(lenh: str, kq: dict) -> None:
     _in_gia_tri(kq)
 
 
+def dat_utf8() -> None:
+    """Đặt stdout/stderr về UTF-8 để in tiếng Việt trên console Windows (cp1252) không lỗi."""
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
+
+
 def main(argv: list[str] | None = None) -> int:
+    dat_utf8()
     parser = _tao_parser()
     args = parser.parse_args(argv)
     if getattr(args, "thu_muc_du_lieu", None) is None:

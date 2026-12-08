@@ -423,7 +423,17 @@ def _in_dep(lenh: str, kq: dict) -> None:
     _in_gia_tri(kq)
 
 
+def dat_utf8() -> None:
+    """Đặt stdout/stderr về UTF-8 để in tiếng Việt trên console Windows (cp1252) không lỗi."""
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
+
+
 def main(argv: list[str] | None = None) -> int:
+    dat_utf8()
     parser = _tao_parser()
     args = parser.parse_args(argv)
     if getattr(args, "thu_muc_du_lieu", None) is None:

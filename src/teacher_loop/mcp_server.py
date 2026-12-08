@@ -9,6 +9,7 @@ from __future__ import annotations
 from mcp.server.mcpserver import MCPServer
 
 from teacher_loop import services
+from teacher_loop.cli import dat_utf8
 from teacher_loop.errors import TeacherLoopError
 
 mcp = MCPServer(
@@ -341,6 +342,7 @@ def xuat_bao_cao(
 
 def main() -> None:
     """Chạy server MCP qua stdio."""
+    dat_utf8()
     mcp.run(transport="stdio")
 
 

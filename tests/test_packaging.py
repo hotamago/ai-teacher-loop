@@ -114,3 +114,28 @@ def test_llms_full_gop_du_skill_va_references():
             assert f".agents/skills/ra-de-kiem-tra/references/{f}" in noi_dung
     assert "## AGENTS.md" in noi_dung
     assert "## quy-trinh/README.md" in noi_dung
+
+
+def test_dong_goi_tu_nguon_crlf_ra_file_giong_het(tmp_path):
+    """Nguồn checkout Windows (CRLF) phải sinh ra file giống hệt nguồn LF."""
+    repo = str(tmp_path / "repo")
+    shutil.copytree(
+        REPO,
+        repo,
+        ignore=shutil.ignore_patterns(".git", ".venv", "__pycache__", ".pytest_cache", "tests"),
+    )
+    for goc, _, ten in os.walk(repo):
+        for f in ten:
+            if not f.endswith((".md", ".py", ".txt")):
+                continue
+            path = os.path.join(goc, f)
+            with open(path, "rb") as fh:
+                data = fh.read()
+            data = data.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+            with open(path, "wb") as fh:
+                fh.write(data)
+    r = _chay_dong_goi(repo)
+    assert r.returncode == 0, r.stderr
+    for rel in ("mau/so-theo-doi.xlsx", "mau/bang-cau-hoi.xlsx", "mau/bang-ma-hoa.xlsx",
+                "cong-cu/teacher_loop_bundle.py", "llms-full.txt"):
+        assert _sha(os.path.join(repo, rel)) == _sha(os.path.join(REPO, rel)), rel
