@@ -2271,8 +2271,11 @@ def _on_dinh_core_xml(data: bytes) -> bytes:
     return re.sub(rb"(<dcterms:created[^>]*>)[^<]*(</dcterms:created>)", rb"\g<1>" + _NGAY_CO_DINH + rb"\g<2>", data)
 
 
-def on_dinh_zip(path: str) -> None:
+def on_dinh_zip(path: str, nen: bool = True) -> None:
     """Ghi lại file zip với thời gian cố định để hai lần chạy ra byte giống hệt.
+
+    nen=False lưu không nén: byte nén deflate phụ thuộc bản zlib của từng bản Python, nên file
+    cần giống hệt trên mọi hệ điều hành (mẫu trong mau/) phải lưu không nén.
 
     create_system cố định bằng 3 (Unix): mặc định của zipfile là 0 trên Windows và 3 trên
     Unix, làm file sinh ra khác nhau giữa các hệ điều hành.
@@ -2284,7 +2287,7 @@ def on_dinh_zip(path: str) -> None:
             if item.filename == "docProps/core.xml":
                 data = _on_dinh_core_xml(data)
             info = zipfile.ZipInfo(item.filename, date_time=(1980, 1, 1, 0, 0, 0))
-            info.compress_type = zipfile.ZIP_DEFLATED
+            info.compress_type = zipfile.ZIP_DEFLATED if nen else zipfile.ZIP_STORED
             info.create_system = 3
             info.external_attr = item.external_attr
             zout.writestr(info, data)
@@ -2292,9 +2295,10 @@ def on_dinh_zip(path: str) -> None:
 
 
 def _luu(wb, path: str) -> None:
+    """Lưu file mẫu không nén để giống hệt từng byte trên mọi hệ điều hành."""
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     wb.save(path)
-    on_dinh_zip(path)
+    on_dinh_zip(path, nen=False)
 
 
 def tao_so_theo_doi(path: str, cau_hinh: dict[str, str] | None = None) -> None:

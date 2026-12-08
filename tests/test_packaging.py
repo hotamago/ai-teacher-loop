@@ -33,6 +33,29 @@ def _chay_dong_goi(repo: str) -> subprocess.CompletedProcess:
     )
 
 
+def _khac_nhau(moi: str, cu: str) -> str:
+    """Mô tả chỗ khác giữa hai file để biết nguyên nhân khi CI trên hệ điều hành khác báo lỗi."""
+    if not moi.endswith((".xlsx", ".docx")):
+        return "nội dung khác"
+    import zipfile
+
+    with zipfile.ZipFile(moi) as a, zipfile.ZipFile(cu) as b:
+        ta = {i.filename: i for i in a.infolist()}
+        tb = {i.filename: i for i in b.infolist()}
+        if list(ta) != list(tb):
+            return f"danh sách mục khác: {list(ta)} != {list(tb)}"
+        khac = []
+        for ten, ia in ta.items():
+            ib = tb[ten]
+            if a.read(ten) != b.read(ten):
+                khac.append(f"{ten}: nội dung")
+            elif (ia.compress_type, ia.create_system, ia.external_attr, ia.date_time) != (
+                ib.compress_type, ib.create_system, ib.external_attr, ib.date_time
+            ):
+                khac.append(f"{ten}: thuộc tính zip")
+        return "; ".join(khac) or "chỉ khác byte nén"
+
+
 def test_dong_goi_sinh_file_trung_repo(tmp_path):
     """File sinh ra phải trùng file trong repo. Đỏ khi worker A, C còn đang viết tài liệu."""
     repo = str(tmp_path / "repo")
@@ -49,7 +72,9 @@ def test_dong_goi_sinh_file_trung_repo(tmp_path):
         cu = os.path.join(REPO, rel)
         assert os.path.exists(moi), rel
         assert os.path.exists(cu), f"{rel} chưa có trong repo; chạy uv run teacher-loop dong-goi"
-        assert _sha(moi) == _sha(cu), f"{rel} khác với file trong repo; chạy uv run teacher-loop dong-goi"
+        assert _sha(moi) == _sha(cu), (
+            f"{rel} khác với file trong repo ({_khac_nhau(moi, cu)}); chạy uv run teacher-loop dong-goi"
+        )
 
 
 def test_dong_goi_on_dinh_hai_lan(tmp_path):
@@ -138,4 +163,5 @@ def test_dong_goi_tu_nguon_crlf_ra_file_giong_het(tmp_path):
     assert r.returncode == 0, r.stderr
     for rel in ("mau/so-theo-doi.xlsx", "mau/bang-cau-hoi.xlsx", "mau/bang-ma-hoa.xlsx",
                 "cong-cu/teacher_loop_bundle.py", "llms-full.txt"):
-        assert _sha(os.path.join(repo, rel)) == _sha(os.path.join(REPO, rel)), rel
+        moi, cu = os.path.join(repo, rel), os.path.join(REPO, rel)
+        assert _sha(moi) == _sha(cu), f"{rel}: {_khac_nhau(moi, cu)}"
